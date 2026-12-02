@@ -12,3 +12,4 @@ results/iterative_8b/*.json -text
 results/iterative_8b/*.jsonl -text
 results/iterative_8b_connection_failure/*.json -text
 results/iterative_8b_connection_failure/*.jsonl -text
+results/operational_evidence/*.json -text
