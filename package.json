@@ -7,7 +7,7 @@
     "test": "node experiments/run_evaluation.js",
     "eval": "node experiments/run_evaluation.js",
     "bench": "node experiments/benchmark_latency.js",
-    "test:unit": "node tests/test_drift_operators.js && node tests/test_live_integration.js && node tests/test_workflow.js && node tests/test_statistics.js",
+    "test:unit": "node tests/test_drift_operators.js && node tests/test_live_integration.js && node tests/test_workflow.js && node tests/test_statistics.js && node tests/test_resource_precedence.js && node tests/test_iterative_feedback.js && node tests/test_external_retail.js",
     "eval:live": "node experiments/run_live_evaluation.js",
     "eval:metadata": "node experiments/instrumentation_sensitivity.js",
     "eval:workflow": "node experiments/run_multiagent_evaluation.js",
@@ -18,7 +18,10 @@
     "analyze:consolidated": "node experiments/analyze_consolidated.js",
     "analyze:queries": "node experiments/analyze_queries.js",
     "analyze:final-audit": "node experiments/analyze_final_audit.js",
-    "paper:assets": "node experiments/build_paper_assets.js"
+    "paper:assets": "node experiments/build_paper_assets.js",
+    "analyze:operational": "node experiments/analyze_operational_evidence.js",
+    "analyze:external": "node experiments/analyze_external_retail.js",
+    "eval:iterative": "node experiments/run_iterative_evaluation.js"
   },
   "keywords": [
     "multi-agent-systems",

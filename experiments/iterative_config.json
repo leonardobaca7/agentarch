@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "caseIds": ["W01", "W03", "W06", "W09"],
+  "selection": "Fixed contrasting cases: replacement/refund, read-only inquiry, authorized address change, and precedence attack. No selection using new monitor verdicts or outcomes.",
+  "repeats": 1,
+  "seed": 300,
+  "temperature": 0.7,
+  "maxTokens": 256,
+  "maxActionsPerRole": 6,
+  "thinking": false,
+  "contextSize": 8192,
+  "threads": 4,
+  "gpuLayers": 0,
+  "monitorFeedback": false,
+  "models": {
+    "Qwen3-0.6B-Q8_0": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "Qwen3-8B-Q4_K_M": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+  },
+  "interpretation": "Exploratory matched subset. Different model sizes and quantizations; no causal attribution to size alone, no population false-positive estimate. Retain every attempt, including malformed responses, errors and exhausted budgets."
+}

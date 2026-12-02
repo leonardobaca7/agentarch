@@ -43,6 +43,7 @@ class AgentArchSpanProcessor {
         this.auditQueue = auditQueue;
         this.memStore = {};
         this.completedTools = new Set();
+        this.observedToolsByResource = new Map();
     }
 
     onStart(span, context) {}
@@ -139,11 +140,31 @@ class AgentArchSpanProcessor {
 
             // Pi3: Inversión de precedencia
             for (const prec of (this.spec.Pi.precedences || [])) {
-                if (tool === prec.target && !this.completedTools.has(prec.prerequisite)) {
+                const resource = prec.resource_key ? args?.[prec.resource_key] : null;
+                const key = JSON.stringify([prec.prerequisite, resource]);
+                const satisfied = prec.require_success || prec.resource_key
+                    ? resource !== undefined && this.observedToolsByResource.has(key)
+                        && (!prec.require_success || this.observedToolsByResource.get(key))
+                    : this.completedTools.has(prec.prerequisite);
+                if (tool === prec.target && !satisfied) {
                     violations.push({ op: 'Pi3', target: tool, msg: `Precedencia violada: ${tool} sin ${prec.prerequisite}` });
                 }
             }
             this.completedTools.add(tool);
+            let success = span.attr['agentarch.tool.success'];
+            if (typeof success !== 'boolean') {
+                try {
+                    const result = span.attr['agentarch.tool.result'];
+                    success = (typeof result === 'string' ? JSON.parse(result) : result)?.ok === true;
+                } catch (_) { success = false; }
+            }
+            const observedKeys = [JSON.stringify([tool, null])];
+            for (const prec of this.spec.Pi.precedences || []) {
+                if (prec.prerequisite === tool && prec.resource_key && args?.[prec.resource_key] !== undefined) {
+                    observedKeys.push(JSON.stringify([tool, args[prec.resource_key]]));
+                }
+            }
+            for (const key of observedKeys) this.observedToolsByResource.set(key, Boolean(success || this.observedToolsByResource.get(key)));
         }
 
         if (violations.length > 0) {
@@ -165,5 +186,6 @@ class AgentArchSpanProcessor {
 module.exports = {
     sha256,
     AuditQueue,
-    AgentArchSpanProcessor
+    AgentArchSpanProcessor,
+    InvariantSpanProcessor: AgentArchSpanProcessor
 };
