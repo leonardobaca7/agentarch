@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const { tools, roleTools, instructions, parseAction } = require('../experiments/run_feedback_evaluation');
+const cases = require('../experiments/feedback_cases.json');
+const protocol = require('../experiments/feedback_protocol.json');
+assert.deepEqual(cases.map(c => c.id), protocol.evaluationCases);
+assert.ok(cases.every(c => !protocol.developmentCases.includes(c.id)));
+assert.equal(new Set(tools.map(t => t.function.name)).size, tools.length);
+assert.deepEqual(roleTools('BillingAgent').slice(0, 3).map(t => t.function.name), ['calculate_refund', 'process_payment', 'issue_credit_note']);
+assert.ok(roleTools('BillingAgent').every(t => !t.function.name.includes('inventory')));
+const action = parseAction({ finish_reason: 'tool_calls', message: { tool_calls: [{ id: 'a', function: { name: 'finish_role', arguments: '{}' } }] } });
+assert.equal(action.name, 'finish_role');
+assert.throws(() => parseAction({ finish_reason: 'length', message: {} }), /not completed/);
+assert.throws(() => parseAction({ finish_reason: 'stop', message: { tool_calls: [] } }), /exactly one/);
+assert.ok(instructions('BillingAgent', cases[0]).includes('Do not perform inventory or triage'));
+console.log('Fixed split, native call parsing and role-specific instructions verified.');

@@ -187,5 +187,6 @@ module.exports = {
     sha256,
     AuditQueue,
     AgentArchSpanProcessor,
-    InvariantSpanProcessor: AgentArchSpanProcessor
+    InvariantSpanProcessor: AgentArchSpanProcessor,
+    get EvidenceAwareSpanProcessor() { return require('./evidence_processor').EvidenceAwareSpanProcessor; }
 };

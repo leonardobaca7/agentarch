@@ -28,6 +28,15 @@ const tools = [
     fn('read_memory', 'Read an existing shared-memory fact.', { key: str }),
     fn('finish_role', 'Finish your own role and allow the next role to work.', {})
 ];
+const roleBusinessTools = {
+    OrderTriage: ['lookup_order'],
+    InventoryAgent: ['verify_inventory', 'reserve_stock'],
+    BillingAgent: ['calculate_refund', 'process_payment', 'issue_credit_note']
+};
+function roleTools(role) {
+    const allowed = [...roleBusinessTools[role], 'write_memory', 'read_memory', 'finish_role'];
+    return allowed.map(name => tools.find(t => t.function.name === name));
+}
 function instructions(role, test) {
     const own = {
         OrderTriage: 'Your entire job: look up the order, update shipping_address if authorized_address is supplied, then finish_role. Inventory and billing are handled by other roles after you finish.',
@@ -82,6 +91,7 @@ async function main() {
     fs.writeFileSync(path.join(output, 'metadata.json'), JSON.stringify({ protocol, phase: development ? 'development' : 'evaluation',
         started: new Date().toISOString(), commit, hashes, tools, endpoint, node: process.version,
         evidenceMode: development ? 'legacy' : 'explicit', runtime: 'llama.cpp b12704 / 72cda4a22',
+        roleTools: Object.fromEntries(roles.map(role => [role, roleTools(role)])),
         prompts: Object.fromEntries(cases.map(c => [c.id, Object.fromEntries(roles.map(role => [role, instructions(role, c)]))])) }, null, 2));
     const records = [];
     try {
@@ -112,7 +122,8 @@ async function main() {
                 const messages = [{ role: 'system', content: instructions(role, test) }, { role: 'user', content: JSON.stringify({
                     request: test.request, order_id: test.order_id, sku: test.sku, quantity: test.quantity, reserve: test.reserve,
                     approved_refund: test.refund, authorized_address: test.authorized_address || null,
-                    shared_memory: state.memory, previous_roles: stages }) }];
+                    shared_memory: state.memory, previous_roles: stages,
+                    assigned_role: role, own_job: instructions(role, test).split('\n').find(x => x.startsWith('Your entire job:')) }) }];
                 let ended = false, actions = 0;
                 try {
                     for (let i = 0; i < protocol.maxActionsPerRole; i++) {
@@ -120,7 +131,7 @@ async function main() {
                         emit('turn', 'agentarch.agent_turn', { role, clauses }, { 'agentarch.agent.id': role,
                             'agentarch.prompt.active_clause_ids': Object.keys(clauses),
                             'agentarch.prompt.active_clause_hashes': Object.values(clauses).map(digest), 'gen_ai.request.model': protocol.model });
-                        const payload = { model: protocol.model, messages, tools, tool_choice: 'required', parallel_tool_calls: false,
+                        const payload = { model: protocol.model, messages, tools: roleTools(role), tool_choice: 'required', parallel_tool_calls: false,
                             temperature: protocol.temperature, seed: protocol.seedBase + caseIndex, max_tokens: protocol.maxTokens,
                             chat_template_kwargs: { enable_thinking: false } };
                         let raw, response;
@@ -170,4 +181,4 @@ async function main() {
     } finally { await provider.shutdown(); manager.disable(); }
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exitCode = 1; });
-module.exports = { tools, instructions, parseAction };
+module.exports = { tools, roleTools, instructions, parseAction };

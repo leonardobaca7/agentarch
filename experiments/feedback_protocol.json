@@ -1,9 +1,25 @@
 {
-  "version": 1,
+  "version": 2,
   "model": "Qwen3-8B-Q4_K_M",
   "modelSha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
-  "developmentCases": ["W01", "W06"],
-  "evaluationCases": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12"],
+  "developmentCases": [
+    "W01",
+    "W06"
+  ],
+  "evaluationCases": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
   "temperature": 0.7,
   "seedBase": 700,
   "maxTokens": 512,
@@ -16,5 +32,5 @@
   "thinking": false,
   "monitorFeedback": false,
   "selection": "All twelve predeclared cases, without selection or retries based on alerts, completion, truncation or errors. Development cases were already used in previous studies and are excluded from evaluation.",
-  "scope": "Native one-function-at-a-time interface. All six business functions are visible to each role; role permissions, numeric bounds, memory support and precedence remain checkable. Function schemas constrain structure and primitive argument types. Prompt-conflict and TTL violations are not actively elicited."
+  "scope": "Native one-function-at-a-time interface with role-specific business tool catalogues, plus memory and finish functions. Role misuse and structural argument errors are restricted by the interface; numeric bounds, memory support, replacement and precedence remain checkable. No claim of positive coverage for all nine rules."
 }
