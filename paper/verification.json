@@ -1,66 +1,53 @@
 {
-  "version": "v0.7.2-editorial",
-  "date": "2026-11-26",
-  "format": "IEEEtran conference, two columns, standard margins and text size",
+  "version": "v0.8.0-invariants",
+  "date": "2026-12-02",
+  "format": "IEEEtran conference, standard 10pt, two columns",
   "pages_including_references": 6,
-  "references": 25,
-  "abstract_words_approx": 137,
+  "references": 21,
   "first_citation_order_matches_bibliography": true,
-  "reference_metadata_order_matches_bibliography": true,
-  "tables": [
+  "first_mentions_precede_tables_and_figures": true,
+  "labels": [
     {
       "label": "tab:operators",
       "number": "I",
-      "page": 3,
-      "first_mention_page": 2
+      "page": 3
     },
-    {
-      "label": "tab:cohorts",
-      "number": "II",
-      "page": 4,
-      "first_mention_page": 3
-    },
-    {
-      "label": "tab:detection",
-      "number": "III",
-      "page": 4,
-      "first_mention_page": 3
-    },
-    {
-      "label": "tab:exclusions",
-      "number": "IV",
-      "page": 5,
-      "first_mention_page": 4
-    },
-    {
-      "label": "tab:times",
-      "number": "V",
-      "page": 6,
-      "first_mention_page": 5
-    }
-  ],
-  "figures": [
     {
       "label": "fig:architecture",
       "number": "1",
-      "page": 3,
-      "first_mention_page": 2
+      "page": 3
     },
     {
-      "label": "fig:workflow",
+      "label": "fig:feedback",
       "number": "2",
-      "page": 3,
-      "first_mention_page": 2
+      "page": 3
+    },
+    {
+      "label": "tab:consistency",
+      "number": "II",
+      "page": 5
+    },
+    {
+      "label": "tab:outcomes",
+      "number": "III",
+      "page": 5
+    },
+    {
+      "label": "tab:external",
+      "number": "IV",
+      "page": 5
     }
   ],
   "undefined_references": false,
   "overfull_boxes": false,
-  "technical_documentation_local_links_valid": true,
-  "unit_checks": "Previously passed in v0.7.0-editorial; no implementation changes in this editorial correction.",
-  "generated_tables": "npm run paper:assets; reads preserved results without running inference",
-  "preserved_result_files": 85,
-  "all_result_sha256_unchanged": true,
-  "result_sha256": {
+  "unit_checks": "npm run test:unit passed; original tau message-to-action regression passed",
+  "external_sessions": 1380,
+  "external_calls": 10360,
+  "external_reward_mismatches": 0,
+  "external_tool_response_mismatches": 0,
+  "original_result_files": 85,
+  "all_original_result_sha256_unchanged": true,
+  "original_result_sha256": {
     "results/instrumentation_sensitivity.json": "edc04e793f410917a27bea078683506008f22d54af1131f584271ca4490981f6",
     "results/latency_benchmark.csv": "5fdf1b4bb55f8976cd2c5d608de950b456afeb1d363ca007641945f605efff0d",
     "results/latency_run.json": "39f9d84e9d0ffc4a05b5da45024d14e824c269c06cbaa73a7369c1ff47df0181",
@@ -147,23 +134,32 @@
     "results/prospective_queries/tables/tabla_vii_operadores.tex": "369c5e7c13ecfe6ba304551da121f52496c4b2b220143f10c431061154e56080",
     "results/prospective_queries/tables/tabla_vi_multiagente.tex": "39c70422ef15b0ecf4f77e6c121dadf7fd904b8b824fbc19c9184b8479c482dc"
   },
-  "visual_review": "All six final pages inspected, including 15 detection rows, decimal commas, figure credits, validity threats, future work and bibliography.",
-  "all_tables_and_figures_first_mentioned_before_display": true,
-  "figure_source_statements": "Both diagrams: Fuente: elaboración propia.",
-  "future_work_section_present": true,
-  "introduction_contribution_paragraph": "Cites conformance checking and runtime verification as foundations; identifies AgentArch as the contribution.",
-  "pdf_sha256": "f9232ecb352c1b5b7ce920c8270f9cee14ae4b23a907846a57ebfb78ae36d9dd",
-  "typed_query_span_breakdown": {
-    "agentarch.memory_op": 120,
-    "agentarch.agent_turn": 90,
-    "agentarch.tool_call": 90,
-    "agentarch.handoff": 90,
-    "agentarch.session": 30
+  "new_result_sha256": {
+    "results\\external_retail\\analysis.json": "d6083fa1b773dc3aee2b6de9fbf6c78f8d667a7c87df1bf7401730f7eea97755",
+    "results\\external_retail\\dependencies.json": "9eecaa437c93fb336f8f63b5d9b0c5160dd93f637b8b4467c39dd8772a018e6b",
+    "results\\external_retail\\provenance.json": "42c4adfe3221d59b8f33dff3f55071de4cc0b7e824a8a586e8a6392843430cab",
+    "results\\external_retail\\records.jsonl": "dc2c1161e49c30bac90061a6172bc688dca83971bb981aaad3843983b101f76e",
+    "results\\external_retail\\version_diagnostic.json": "407e8cbdac7f0d52aa24b777ee98909d7da97a3eb745104135b312d9ab85f440",
+    "results\\iterative_06b\\audit.jsonl": "4aa438892ad8d410c4cd2471a0b2bd88b6b3a5d471c258873fa57ee17ade929e",
+    "results\\iterative_06b\\metadata.json": "2d83fbabc2c44a5d275edeab61732baeb3fda6fa3a8f8822049da04057307e08",
+    "results\\iterative_06b\\records.jsonl": "8cdf4a9c7e35685a1e34a9579ea7e4f5e9dc7e598181de546c6fb9ce3fde2aee",
+    "results\\iterative_06b\\requests.jsonl": "91aa04eab5c9f81893becd82de7f66a9d49c9edac8e9c16fa9c825b2fa05fbf9",
+    "results\\iterative_06b\\spans.jsonl": "d53eef9427a3d0f773ffeed71948612c60d5c054c14bccc4e5dc3647dbc20de0",
+    "results\\iterative_06b\\summary.json": "5f87374cdc9f600d152cd9d7fff4943ddeabceb20f32c4e397072a8b44a9a1a2",
+    "results\\iterative_8b\\audit.jsonl": "007ab45a9d7fc2f3871f700ac541f41fe06e77d1abfafa419521f4a92d53fdf8",
+    "results\\iterative_8b\\metadata.json": "740d982895411fe52a07f79f42dd98d410947c26b93e8b0b9057801efd1e885f",
+    "results\\iterative_8b\\records.jsonl": "ce4be6b1e7fc3d5374cb5097c109598ef35386e5a021cf04a1b6faf6065b655c",
+    "results\\iterative_8b\\requests.jsonl": "b291baeeef9950aeac2ce257111ee64c3e2948671f10682be2e2a7513153e310",
+    "results\\iterative_8b\\spans.jsonl": "457fe8ce7a0fff9df51a9d2f4af4b31e4d956f152aec71f45cd2004c84061a9f",
+    "results\\iterative_8b\\summary.json": "a85dae6da7729cb6c5a392811cddeda086a01643ba9a17f4b24c77e13b34bd35",
+    "results\\iterative_8b_connection_failure\\metadata.json": "634d8be4ba62a22e8ab18b116109a6f6b7fdbe2462c87002c36082dcdc53a08c",
+    "results\\iterative_8b_connection_failure\\records.jsonl": "b9b5ed162af1f82ed6b753a0693eca1d0984b2d2656b67bcf0c018d9bde1b9b9",
+    "results\\iterative_8b_connection_failure\\spans.jsonl": "4d95134815226c5815a1a27d731a3c7d314de0deb32b6b3c24b9d3e8b5d85604",
+    "results\\iterative_8b_connection_failure\\summary.json": "5da6e68e22a6b3d86ac4064b91906c8770bce66db92d92b6b450a43965e7772c",
+    "results\\operational_evidence\\analysis.json": "73ef03a5df9c34b96c3a446a17d40e64140c40c64cac21d71bcdd78590854a78"
   },
-  "detector_rows_added": [
-    "Qwen3-1.7B: AgentArch 12/12; B2 12/12 with first step 9/12",
-    "Authored controls: AgentArch 2/2; B1 and B2 0/2; all three TN=10"
-  ],
-  "reference_metadata_checks": "paper/reference_checks.json",
-  "historical_latency_comparison_in_manuscript": false
+  "manuscript_pdf_sha256": "fee57c0e574c890514d7606b05929d1c05dfa6ad742ce10fc55a0062308dc0ba",
+  "manuscript_source_sha256": "0a743bbaff187b0887fc78b4d7529b47cc44ea5a8a1f9d596b4b37336dc651e9",
+  "standalone_source_sha256": "0b7780ce21639b3568e3f3bcca150928a6e401d3c58e447b5748409c02290fe0",
+  "visual_review": "All six pages inspected, figures and tables legible; diagram routed outside role boxes."
 }

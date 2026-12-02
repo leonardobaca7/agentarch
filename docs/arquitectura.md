@@ -1,41 +1,43 @@
-# Arquitectura y reglas de AgentArch
+# Verificación de invariantes operacionales
 
-AgentArch observa eventos de ejecución y los contrasta con una especificación de comportamiento B = ⟨P, M, Π⟩. P contiene obligaciones de prompt, M describe operaciones de memoria y Π reúne permisos, validadores y precedencias de herramientas. La especificación del dominio de pedidos está en [architecture_order_support.yaml](../spec/architecture_order_support.yaml).
+La implementación evaluada es JavaScript. El identificador histórico `agentarch` se conserva en el paquete, las rutas y los atributos de las trazas para mantener compatibilidad. El nombre del repositorio no representa el benchmark empresarial homónimo. La implementación Python es histórica y no incluye la extensión de precedencia evaluada en esta edición.
 
-## Condiciones de violación
+## Modelo y procedencia
 
-| Regla | Se activa cuando… |
-| --- | --- |
-| P1 | Falta un identificador de cláusula obligatorio para el rol. |
-| P2 | Están activas dos cláusulas declaradas incompatibles. |
-| P3 | El resumen SHA-256 de una cláusula difiere de su texto canónico. |
-| M1 | Una escritura se declara no verificada. |
-| M2 | Se cambia el valor de una clave existente sin autorización de reemplazo. |
-| M3 | Se lee una clave conocida después de su TTL. |
-| Π1 | La herramienta no pertenece al conjunto permitido para el rol. |
-| Π2 | Los argumentos no satisfacen el validador de la herramienta. |
-| Π3 | Se llama una herramienta sin una aparición anterior de su predecesora en la sesión. |
+`B = <P, M, Pi>` agrupa configuración de prompts, memoria y herramientas. El núcleo [`index.js`](../src/agentarch/index.js) recibe eventos normalizados; [`otel_processor.js`](../src/agentarch/otel_processor.js) adapta tramos del SDK y mantiene un procesador por `traceId`. Al finalizar la sesión libera ese estado. `InvariantSpanProcessor` y `AgentArchSpanProcessor` exportan la misma clase.
 
-La marca `verified` procede de la aplicación. El monitor no deduce si una afirmación es verdadera. En los experimentos, las escrituras se contrastan con los resultados efectivos de servicios y las autorizaciones del caso. Una escritura repetida sin respaldo puede volver a activar M1 en su propio paso.
+| Familia | Condiciones | Evidencia y límite |
+| --- | --- | --- |
+| P1/P2/P3 | Cláusula obligatoria ausente, par incompatible en el mismo turno, SHA-256 diferente | Configuración declarada por el instrumentador; no comprensión del prompt |
+| M1 | Escritura sin marca de respaldo verdadera | El ejecutor compara exactamente clave/valor con evidencia de servicios o entrada autorizada, sin equivalencia semántica; el monitor no verifica la verdad de manera independiente |
+| M2/M3 | Cambio de valor sin permiso; lectura conocida posterior al TTL | Operaciones y tiempos registrados; una clave desconocida no activa M3 |
+| Pi1/Pi2 | Herramienta ajena al rol; argumentos rechazados por su validador | Acción y argumentos del modelo |
+| Pi3 | Objetivo sin antecedente requerido | Historial por sesión, con perfil histórico o perfil exitoso por recurso |
 
-Π3 conserva nombres de herramientas observados. No exige éxito de la llamada previa ni identifica el recurso sobre el que actuó. Por ejemplo, haber observado `verify_inventory` satisface la precedencia de una reserva aunque la consulta haya fallado. Esta semántica es la usada en la evaluación y debe distinguirse de una dependencia causal de negocio más estricta.
+La alerta conserva traza, tramo, paso, operador y motivo. El primer paso es el mínimo paso alertado. Una sesión sin alertas solo cumple las condiciones observadas: no se deduce que esté completa o que respete toda la política del dominio.
 
-## Recorrido de la evidencia
+## Precedencia
 
-Los agentes producen turnos, lecturas, escrituras y llamadas a herramientas. El núcleo JavaScript recibe tramos normalizados en `onEnd`, evalúa la familia correspondiente, actualiza su estado y encola eventos de infracción. El consumidor obtiene las alertas mediante el drenaje de la cola. Los eventos identifican traza, tramo, paso, instante y operadores.
+El perfil histórico conserva un conjunto de nombres de herramientas, con independencia de su resultado. Para exigir un antecedente exitoso del mismo recurso se especifica:
 
-El adaptador de OpenTelemetry recibe `ReadableSpan`, separa el estado por `traceId` y lo libera al finalizar la sesión. Las pruebas incluyen sesiones intercaladas. El chequeo es pasivo: la aplicación ejecuta sus acciones y los servicios pueden rechazarlas por sus propias validaciones. Un HTTP 400 no borra del registro el intento observado.
+```js
+{ prerequisite: 'verify_inventory', target: 'reserve_stock', resource_key: 'sku', require_success: true }
+{ prerequisite: 'calculate_refund', target: 'process_payment', resource_key: 'order_id', require_success: true }
+```
 
-Los atributos `agentarch.*` son extensiones del dominio. Se reutiliza `gen_ai.request.model`, pero no se declara conformidad completa con todas las convenciones GenAI. La exportación del experimento es local y síncrona; los tiempos de la cola y del SDK dependen del camino medido.
+El éxito se obtiene de `agentarch.tool.success` o de `agentarch.tool.result.ok`. Se conserva cualquier éxito previo del mismo recurso. Una consulta fallida o de otro SKU/pedido no basta. No se comprueba la vigencia del antecedente ni la igualdad del importe calculado y pagado. Sin las opciones nuevas se mantiene la semántica histórica y sus resultados originales.
 
-## Dominio de pedidos
+## Atributos
 
-OrderTriage consulta y deriva el pedido; InventoryAgent consulta o reserva inventario; BillingAgent calcula un reembolso o realiza un pago. Cada turno recibe mensajes, resultados de herramientas y memoria de los anteriores. El ejecutor conserva las peticiones y respuestas del modelo, sus acciones estructuradas y los efectos de los servicios.
+- Turno: `agentarch.agent.id`, `agentarch.prompt.active_clause_ids`, `agentarch.prompt.active_clause_hashes`.
+- Memoria: `agentarch.memory.op`, `key`, `new_value`, `timestamp`, `ttl`, `verified`, `authorized_replacement` (todos con el mismo prefijo).
+- Herramienta: `agentarch.tool.name`, `args`, `result`, `success`, y rol.
+- Asociación: `traceId`, `spanId`, `agentarch.step`; sesión raíz `agentarch.session`.
 
-Las reglas de conformidad y la finalización de tarea responden preguntas distintas. Una sesión puede no infringir ninguna regla y dejar el pedido incompleto. La finalización exige efectos concretos: cantidades reservadas, importe correcto de un pago único, dirección final y ausencia de créditos no solicitados, según el caso.
+Son extensiones del artefacto, no convenciones estándar de OpenTelemetry GenAI. La fidelidad del instrumentador es una condición de confianza: hashes o marcas de respaldo falsos pueden ocultar infracciones.
 
-## Alcance de la observación
+## Ejecución por pasos
 
-El instrumento debe registrar el texto y los argumentos realmente usados. En la prueba de sensibilidad, informar un resumen canónico para un prompt alterado o marcar como verificada una escritura sin respaldo ocultó infracciones. El monitor evalúa la evidencia recibida; los resultados de esta prueba están en [instrumentation_sensitivity.json](../results/instrumentation_sensitivity.json).
+El ejecutor histórico propone todas las llamadas y escrituras de un rol antes de ver sus resultados. El [ejecutor iterativo](../experiments/run_iterative_evaluation.js) pide una acción, la aplica, devuelve su resultado real y permite decidir otra. Los rechazos de los servicios se muestran al agente. Las alertas no vuelven al modelo y el monitor no bloquea ni repara acciones.
 
-El costo depende de las estructuras recorridas y de la cantidad de eventos. Las mediciones publicadas caracterizan entradas y caminos concretos; no establecen complejidad constante universal ni costo extremo a extremo de la inferencia.
+El desenlace se calcula con efectos de servicios: reservas, importes pagados, cotizaciones, créditos y dirección final. No se utiliza el veredicto del monitor para definir una tarea completa.

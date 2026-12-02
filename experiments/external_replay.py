@@ -17,7 +17,7 @@ import sys
 
 os.environ['LITELLM_LOCAL_MODEL_COST_MAP'] = 'True'
 ROOT = Path(__file__).resolve().parents[1]
-TAU_COMMIT = '59a200c6d575d595120f1cb70fea53cef0632f6b'
+TAU_COMMIT = '7362a1708d720a4d697d042f21fd8637ea144c3b'
 AS_COMMIT = 'e6fa3902e2cfb9681f454b355691b771f70543f8'
 MUTATIONS = {'cancel_pending_order', 'modify_pending_order_address',
              'modify_pending_order_items', 'modify_pending_order_payment',
@@ -41,6 +41,7 @@ def main():
     parser.add_argument('--tau', type=Path, required=True)
     parser.add_argument('--agentspec', type=Path, required=True)
     parser.add_argument('--deps', type=Path)
+    parser.add_argument('--resume', action='store_true', help='Append after a validated complete-record prefix')
     parser.add_argument('--output', type=Path, default=ROOT / 'results/external_retail')
     args = parser.parse_args()
     tau, agentspec = args.tau.resolve(), args.agentspec.resolve()
@@ -50,6 +51,7 @@ def main():
         sys.path.insert(0, str(args.deps.resolve()))
     sys.path[:0] = [str(tau), str(agentspec / 'src')]
     from tau_bench.envs.base import Env
+    from tau_bench.agents.tool_calling_agent import message_to_action
     from tau_bench.envs.retail.tools import ALL_TOOLS
     from tau_bench.types import Action as TauAction, Task
     from agent import Action
@@ -61,8 +63,9 @@ def main():
 
     args.output.mkdir(parents=True, exist_ok=True)
     target = args.output / 'records.jsonl'
-    if target.exists():
+    if target.exists() and not args.resume:
         raise FileExistsError('Use a fresh output directory; original results are never overwritten')
+    retained = [json.loads(line) for line in target.read_text(encoding='utf8').splitlines()] if target.exists() else []
     tools = {t.get_info()['function']['name']: t for t in ALL_TOOLS}
     schemas = {name: t.get_info()['function']['parameters'] for name, t in tools.items()}
     validators = {name: Draft7Validator(s) for name, s in schemas.items()}
@@ -91,15 +94,20 @@ def main():
                   'scope': 'Tool catalogue, JSON schemas, successful authentication and prior successful order lookup. No prompt/memory visibility, semantic user-confirmation or complete retail-policy oracle.',
                   'sampling': 'All published retail sessions in both files, without selection by reward or alerts.',
                   'sourceFiles': {}, 'dataFiles': {str(p.relative_to(tau)): sha(p) for p in data_dir.glob('*.json')},
-                  'evaluation': 'Recorded reward is the independent task-outcome criterion. Replayed original reward is a reproducibility check, not a conformance label.',
+                  'evaluation': 'Recorded reward is the independent task-outcome criterion. Replayed original reward is a reproducibility check, not a conformance label. Original message_to_action maps messages to executed actions; assistant text accompanying a tool call is not a respond action.',
                   'agentSpec': 'Original ANTLR parser and RuleInterpreter, with registered retail predicate11, passive skip decision; no trajectory intervention and no claim about unmodified built-in domain coverage.'}
     count = 0
-    with target.open('w', encoding='utf8', newline='\n') as out:
+    with target.open('a' if args.resume else 'w', encoding='utf8', newline='\n') as out:
         for model in ['gpt-4o-retail', 'sonnet-35-new-retail']:
             source = tau / 'historical_trajectories' / (model + '.json')
             provenance['sourceFiles'][str(source.relative_to(tau))] = sha(source)
             sessions = json.loads(source.read_text(encoding='utf8'))
             for index, session in enumerate(sessions):
+                if count < len(retained):
+                    prior = retained[count]
+                    assert prior['id'] == f'{model}-{index:04d}' and prior['taskId'] == session['task_id'] and prior['trial'] == session.get('trial'), 'Checkpoint is not the original source prefix'
+                    count += 1
+                    continue
                 env = object.__new__(Env)
                 env.data_load_func = lambda: copy.deepcopy(initial)
                 env.data = copy.deepcopy(initial)
@@ -114,9 +122,16 @@ def main():
                 calls, pending, errors = [], {}, []
                 for message_index, message in enumerate(session['traj']):
                     if message['role'] == 'assistant':
-                        if message.get('content'):
-                            env.actions.append(TauAction(name='respond', kwargs={'content': message['content']}))
-                        for raw_call in message.get('tool_calls') or []:
+                        # Claude's archived JSON already decodes arguments into a
+                        # dictionary; the original API translator expects JSON text.
+                        normalized = copy.deepcopy(message)
+                        for call in normalized.get('tool_calls') or []:
+                            if not isinstance(call['function']['arguments'], str):
+                                call['function']['arguments'] = json.dumps(call['function']['arguments'])
+                        executed = message_to_action(normalized)
+                        if executed.name == 'respond':
+                            env.actions.append(executed)
+                        for raw_call in (message.get('tool_calls') or [])[:1]:
                             fn = raw_call['function']
                             try:
                                 kwargs = json.loads(fn['arguments']) if isinstance(fn['arguments'], str) else fn['arguments']

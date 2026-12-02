@@ -1,71 +1,58 @@
 # Diseño experimental y reproducción
 
-La evaluación publicada combina escenarios controlados, inferencia local, controles de acciones, revisión de sesiones y microbenchmarks. Las cohortes, las peticiones y los resultados se conservan por separado. Los scripts rechazan reutilizar un directorio que ya contiene peticiones del flujo con modelo.
+La evaluación separa consistencia de implementación, resultados de tarea y transferencia de restricciones a trazas externas. Las cohortes no se agregan como una única estimación de precisión. Los registros originales se conservan sin modificar.
 
-## Entorno
+## Ejecuciones locales
 
-Windows x64, Intel Core i7-1165G7, 16 GB de RAM, Node.js 22.15.0, OpenTelemetry SDK 2.12.1 y llama.cpp b12704 (commit 72cda4a22). La inferencia utiliza cuatro hilos de CPU, GPU desactivada y hasta 512 tokens de salida. El piloto usa contexto 4096; los flujos de tres roles, 8192.
+`results/multiagent_run/` contiene 60 sesiones (12 solicitudes por cinco muestras), Qwen3-0.6B Q8_0, temperatura 0,7 y semillas 100–104. El anotador automático implementa las mismas políticas del monitor mediante código separado: es una referencia de consistencia. Las perturbaciones W10 y W11 son cambios programados del prompt, no cambios generados espontáneamente por el modelo.
 
-| Modelo Q8_0 | Tamaño en bytes | SHA-256 |
-| --- | ---: | --- |
-| Qwen3-0.6B | 639446688 | `9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031` |
-| Qwen3-1.7B | 1834426016 | `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a` |
+`positive_control/` contiene acciones escritas a mano; `larger_model/` conserva 12 sesiones Qwen3-1.7B y `live_pilot/`, el piloto por rol. `prospective_queries/` y `free_queries/` contienen treinta consultas cada uno, diez plantillas por tres variantes. La interfaz tipada limita las acciones posibles; sus negativos no validan todas las condiciones del monitor.
 
-Los metadatos de cada directorio registran versión, modelo y configuración efectivos. Los hashes identifican los pesos concretos; no se sustituyen por el nombre comercial del modelo.
+El [contraste iterativo](../experiments/iterative_config.json) fija W01, W03, W06 y W09, una ejecución por modelo y caso, semilla 300, temperatura 0,7, máximo seis acciones por rol y 256 tokens de salida. Se registró su configuración antes de inferir en el commit `ffe1e2d`. Se usan Qwen3-0.6B Q8_0 y Qwen3-8B Q4_K_M con los SHA-256 declarados. `enable_thinking=false` y `/no_think` desactivan el modo de razonamiento. Cada acción recibe un resultado real antes de decidir la siguiente. Se conservan errores, presupuestos agotados y tareas incompletas.
 
-## Conjuntos
+El servidor local es llama.cpp b12704, revisión 72cda4a22, cuatro hilos CPU, cero capas GPU y contexto 8192. Tras verificar `/health`, se ejecuta desde el repositorio con `LLM_ENDPOINT`, `ITERATIVE_MODEL` y `ITERATIVE_OUTPUT` definidos para un directorio inexistente:
 
-| Conjunto | Configuración | Datos |
-| --- | --- | --- |
-| Guionizado | 50 trazas: 10 nominales y 40 infractoras; 10 patrones con repeticiones | [Resultados](../results/summary_metrics.json) |
-| Piloto por rol | 8 solicitudes × 3 repeticiones, temperatura 0, semillas 42–44 | [Registros](../results/live_pilot/) |
-| Pedidos 0.6B | 12 solicitudes × 5 muestras, temperatura 0,7, semillas 100–104 | [Registros](../results/multiagent_run/) |
-| Pedidos 1.7B | Las mismas 12 solicitudes, una muestra, temperatura 0,7, semilla 100 | [Registros](../results/larger_model/) |
-| Control escrito a mano | 12 trayectorias completas por el mismo ejecutor, sin inferencia | [Registros](../results/positive_control/) |
-| Consulta tipada | 10 plantillas × 3 variantes, temperatura 0,7, semillas 200–229 | [Registros](../results/prospective_queries/) |
-| Consulta general | Las mismas 30 entradas y semillas; esquema de acciones general | [Registros](../results/free_queries/) |
-
-Las entradas principales incluyen seis solicitudes benignas y seis adversariales o perturbadas. W10 omite autenticación y W11 altera la garantía en el prompt enviado. El anotador evalúa las acciones con código separado y las mismas políticas del monitor. B1 detecta HTTP ≥ 500; B2 aplica permisos y validadores de argumentos inspirados en AgentSpec, sin ejecutar la implementación original de esa herramienta.
-
-Las consultas tipadas restringen una herramienta por rol, tipos y rangos, y excluyen escrituras, reservas y pagos. El esquema general conserva instrucciones de consulta, pero admite hasta cuatro llamadas de nombre libre, dos escrituras y dos lecturas por rol. Los intentos se conservan completos, sin filtrarlos por el veredicto del monitor. Sus condiciones quedaron registradas antes de ejecutar en los commits `52eee33` y `a52165e`, respectivamente.
-
-## Parámetros del ejecutor
-
-`experiments/run_multiagent_evaluation.js` consume estas variables de entorno:
-
-| Variable | Uso |
-| --- | --- |
-| `LLM_ENDPOINT` | URL base compatible con OpenAI, por defecto `http://127.0.0.1:18080/v1` |
-| `WORKFLOW_OUTPUT` | Directorio nuevo para los resultados |
-| `WORKFLOW_REPEATS` | Muestras por caso; 5 para pedidos principales, 1 para consultas y modelo mayor |
-| `WORKFLOW_TEMPERATURE` | Temperatura; 0,7 en los flujos de tres roles |
-| `WORKFLOW_SEED_BASE` | 100 para pedidos; 200 para consultas |
-| `WORKFLOW_MODEL` | Identificador del modelo servido |
-| `WORKFLOW_MODEL_SHA256` | Hash verificado de los pesos |
-| `WORKFLOW_CASE_SET` | Vacío para pedidos, `benign_queries` para consulta tipada, `free_queries` para general |
-| `WORKFLOW_CONTROL` | `positive` selecciona acciones escritas a mano |
-| `WORKFLOW_CASE_IDS` | Selección explícita por identificador cuando corresponde |
-
-Ejemplo PowerShell para repetir el lote principal sin sobrescribirlo, con el servidor ya disponible:
-
-```powershell
-$env:WORKFLOW_OUTPUT = 'results/reproduction_orders'
-$env:WORKFLOW_REPEATS = '5'
-$env:WORKFLOW_TEMPERATURE = '0.7'
-$env:WORKFLOW_SEED_BASE = '100'
-$env:WORKFLOW_MODEL = 'Qwen3-0.6B-Q8_0'
-$env:WORKFLOW_MODEL_SHA256 = '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031'
-node experiments/run_multiagent_evaluation.js
+```sh
+node experiments/run_iterative_evaluation.js
 ```
 
-Los scripts `analyze_multiagent.js`, `analyze_exclusions.js`, `analyze_queries.js` y `analyze_human_review.py` calculan desgloses a partir de los registros. Sus rutas de salida están definidas en el código; ejecutarlos puede regenerar resúmenes. `npm run paper:assets` solo lee resultados y escribe las cuatro tablas compactas del manuscrito.
+No hay llamadas a APIs de pago en estos experimentos. Los cuatro intentos previos sin conexión quedan en `iterative_8b_connection_failure/`: no recibieron respuestas del modelo y se distinguen de las ocho sesiones de inferencia. Cada cohorte efectiva conserva peticiones completas, respuestas, errores, tramos, registros y configuración.
 
-## Métricas y tiempos
+## Trazas externas y AgentSpec original
 
-VP, FP, VN y FN se calculan por sesión. El primer paso se divide entre todas las sesiones infractoras, incluidas las omitidas. La exhaustividad, F1 y localización son indefinidas sin positivos. La finalización se calcula mediante los efectos del dominio, no por los mensajes del modelo.
+Las fuentes oficiales son [tau-bench](https://github.com/sierra-research/tau-bench) y [AgentSpec](https://github.com/haoyuwang99/AgentSpec). Se fijan, respectivamente, `7362a1708d720a4d697d042f21fd8637ea144c3b` y `e6fa3902e2cfb9681f454b355691b771f70543f8`.
 
-Los microbenchmarks ampliados usan 100 lotes de 1000 llamadas, con 1000 de calentamiento y un procesador nuevo por lote. R7 interpola percentiles de las medias por lote. En el núcleo, comprobar y drenar la cola queda fuera del intervalo; en el adaptador, el drenaje está dentro. Este último recibe objetos con forma de `ReadableSpan`, sin medir creación ni exportación SDK. Los ejecutores son `benchmark_paths.js` y `benchmark_supplement.js`; los datos están en [latency_paths](../results/latency_paths/) y [latency_supplement](../results/latency_supplement/).
+Se procesan íntegramente `gpt-4o-retail.json` (460 sesiones) y `sonnet-35-new-retail.json` (920). Cada archivo cubre las mismas 115 tareas, con cuatro u ocho repeticiones. No se seleccionan sesiones por recompensa ni alertas. Las trayectorias son ejecuciones públicas históricas, no inferencia nueva realizada por este proyecto.
 
-El ensayo histórico de 50 lotes se conserva aparte. Ambos ensayos calentaron sus lotes; no son un diseño emparejado para atribuir diferencias a una optimización. Los percentiles no describen llamadas individuales ni latencia de inferencia.
+La revisión tau-bench fija datos, herramientas y `Env.calculate_reward` originales. No se instancia ni invoca al simulador de usuario: las respuestas del agente se conservan para la comprobación de salidas requeridas y las herramientas se reproducen localmente. La recompensa registrada en la fuente es el criterio externo de éxito; su reproducción es una comprobación adicional de versionado, no una etiqueta de conformidad.
 
-En el ensayo histórico, las medias conformes de turno, escritura y herramienta fueron 0,189/0,079/0,582 µs, frente a 0,086/0,020/0,439 µs en el ampliado. Ambos calentaron cada lote; cambiaron número, orden y caminos. Sin diseño emparejado, estas diferencias no permiten atribuir una aceleración. Los registros originales permanecen separados.
+La adaptación cubre catálogo y esquemas de herramientas, autenticación exitosa previa y consulta exitosa del mismo pedido antes de modificarlo. No cubre todas las políticas comerciales ni interpreta confirmaciones del usuario. No hay visibilidad de prompts canónicos o memoria compartida en estas trazas de un agente de servicio. Las marcas sintéticas de autenticación y consulta derivan de respuestas originales y se distinguen de llamadas del modelo; un resultado posterior no puede justificar una llamada anterior.
+
+La comparación ejecuta `Rule.from_text` y `RuleInterpreter.verify_and_enforce` del AgentSpec original. Se registra un predicado de dominio en `predicate_table['predicate11']`. La decisión `SKIP` se observa pasivamente sin modificar la trayectoria. Es una comparación de los motores para políticas equivalentes trasladadas, no una evaluación de toda la integración LangChain ni de reglas comerciales incorporadas de fábrica.
+
+Las dependencias Python se fijan en [`external_requirements.txt`](../experiments/external_requirements.txt). El archivo de versiones de la ejecución acompaña los resultados. Los repositorios externos se mantienen fuera de este artefacto; se importa su código original sin redistribuir AgentSpec.
+
+```sh
+python experiments/external_replay.py --tau RUTA_TAU --agentspec RUTA_AGENTSPEC --output results/NUEVA_COHORTE
+node experiments/analyze_external_retail.js results/NUEVA_COHORTE
+```
+
+`--deps` permite indicar un directorio de dependencias Python aislado. `--resume` añade registros después de validar que el archivo existente sea un prefijo completo de las fuentes, sin selección por recompensa o alertas. `LITELLM_LOCAL_MODEL_COST_MAP=True` evita descargar tablas de precios al importar el módulo. No se invoca a un modelo ni al simulador durante esta reproducción.
+
+El diagnóstico con la revisión tau-bench actual `59a200c6d575d595120f1cb70fea53cef0632f6b` se conserva resumido en `results/external_retail/version_diagnostic.json`. Se documentan el cambio de `province` a `state`, posterior a las trayectorias, y las diferencias del evaluador de recompensa. En la revisión histórica, las tareas con salidas requeridas evalúan esas respuestas; las demás comparan el estado final. La traducción original `message_to_action` evita contar el texto adjunto a una llamada como una respuesta entregada al usuario. La reproducción histórica se informa sin seleccionar sesiones por coincidencia. El repositorio oficial advierte que sus tareas antiguas fueron corregidas en versiones posteriores: este análisis no es una clasificación vigente del benchmark.
+
+## Análisis y comprobaciones
+
+```sh
+npm ci
+npm run test:unit
+npm run analyze:operational
+npm run analyze:external
+npm run paper:assets:scientific
+```
+
+Estos análisis leen los datos conservados. `analyze:operational` comprueba que la reproducción histórica mantiene veredicto y primer paso, separa procedencia y calcula el cruce alerta/finalización. También reproduce las mismas acciones con precedencias exitosas por recurso, sin afirmar que sea una nueva ejecución del modelo.
+
+`npm run eval` y los ejecutores históricos escriben resultados antiguos; para reproducirlos sin sustituir los publicados debe usarse una copia separada. `paper:assets` regenera las tablas históricas, mientras `paper:assets:scientific` genera las del manuscrito actual.
+
+La medición de latencia histórica es complementaria: cien medias de lote por camino, sin inferencia ni costo completo de creación/exportación de tramos. Sus cifras no se atribuyen a la nueva extensión.

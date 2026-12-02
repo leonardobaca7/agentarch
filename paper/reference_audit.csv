@@ -1,26 +1,22 @@
 number,key,title,verification_source,edition_note
-1,li,What do we architect when we architect LLM agent systems?,https://doi.org/10.1145/3774748.3795870,Publisher or official software/model metadata
-2,miranda,Bridging MDE and LLM-based agent frameworks for multi-agent systems: A quasi-systematic review and metamodel,https://doi.org/10.5220/0014236700004058,SciTePress reconfirmed 2026-11-25: MODELSWARD forum name and pp.33-44
-3,liu,Agent design pattern catalogue: A collection of architectural patterns for foundation model based agents,https://doi.org/10.48550/arXiv.2405.10467,Precise arXiv edition in local corpus
-4,deangelis,Detecting architectural drift in safety-critical firmware through runtime trace analysis,https://doi.org/10.48550/arXiv.2607.03135,Precise arXiv edition in local corpus
-5,conformance,Conformance checking of processes based on monitoring real behavior,https://doi.org/10.1016/j.is.2007.07.001,"TU Eindhoven reconfirmed 2026-11-25: journal, pp.64-95 and DOI"
-6,rv,Introduction to runtime verification,https://doi.org/10.1007/978-3-319-75632-5_1,"Springer reconfirmed 2026-11-25: four authors, LNCS10457, pp.1-33 and chapter DOI"
-7,contracts,"A trace-based assurance framework for agentic AI orchestration: Contracts, testing, and governance",https://doi.org/10.48550/arXiv.2603.18096,Precise arXiv edition in local corpus
-8,agentspec,AgentSpec: Customizable runtime enforcement for safe and reliable LLM agents,https://doi.org/10.1145/3744916.3764546,Publisher or official software/model metadata
-9,mcp,Runtime policy enforcement for MCP-based LLM agents,https://doi.org/10.3390/electronics15132829,Publisher or official software/model metadata
-10,mentor,MENTOR: Procedural shielding of tool-using LLM agents,https://doi.org/10.48550/arXiv.2610.17039,Precise arXiv edition in local corpus
-11,tracefix,TraceFix: Repairing agent coordination protocols with TLA+ counterexamples,https://doi.org/10.1145/3786335.3813159,Publisher or official software/model metadata
-12,agentops,AgentOps: Enabling observability of LLM agents,https://doi.org/10.48550/arXiv.2411.05285,Precise arXiv edition in local corpus
-13,telemetry,AgentTelemetry: A fault detection benchmark and toolkit for LLM agent observability,https://doi.org/10.1145/3805760.3814931,Publisher or official software/model metadata
-14,faults,Observability and fault injection for LLM-based multi-agent systems in software engineering,https://doi.org/10.1109/ICST69053.2026.00037,Publisher or official software/model metadata
-15,compass,COMPASS: A process mining-based methodology for prompt analysis of large language model agents,https://ceur-ws.org/Vol-3996/paper-5.pdf,CEUR-WS volume index and PDF checked 2026-11-26: pp.30-38; title follows PDF
-16,prompts,Prompting in the wild: An empirical study of prompt evolution in software repositories,https://doi.org/10.1109/MSR66628.2025.00106,Publisher or official software/model metadata
-17,claw,ClawVM: Harness-managed virtual memory for stateful tool-using LLM agents,https://doi.org/10.1145/3805621.3807648,ACM-deposited Crossref metadata reconfirmed 2026-11-25: pp.1-12
-18,govmem,When not to write memory: Governing false promotion from correlated agent traces,https://doi.org/10.48550/arXiv.2607.02579,Deliberate citation of arXiv2607.02579v1; arXiv notes MLISE acceptance; no proceedings pagination inferred
-19,memarch,MemArchitect: A policy driven memory governance layer,https://doi.org/10.48550/arXiv.2603.18330,Precise arXiv edition in local corpus
-20,enterpriseagentarch,AgentArch: A benchmark for evaluating agent architectures in enterprise workflows,https://doi.org/10.18653/2026.aacl-long.44,ACL Anthology reconfirmed 2026-11-25: DOI10.18653/2026.aacl-long.44 without v1/; pp.915-933
-21,otel,OpenTelemetry JavaScript instrumentation,https://opentelemetry.io/docs/languages/js/instrumentation/,Publisher or official software/model metadata
-22,genaisemconv,GenAI semantic conventions,https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai,Official open-telemetry repository and directory reconfirmed 2026-11-25
-23,qwen,Qwen3-0.6B-GGUF,https://huggingface.co/Qwen/Qwen3-0.6B-GGUF,Publisher or official software/model metadata
-24,llamacpp,llama.cpp,https://github.com/ggml-org/llama.cpp/releases/tag/b12704,Publisher or official software/model metadata
-25,qwenlarger,Qwen3-1.7B-GGUF,https://huggingface.co/Qwen/Qwen3-1.7B-GGUF,Official Q8_0 SHA-256 verified 2026-11-25
+1,perry,"Foundations for the study of software architecture,",https://doi.org/10.1145/141874.141884,"Primary publisher, author repository, or official software/model source"
+2,erosion,"Controlling software architecture erosion: A survey,",https://doi.org/10.1016/j.jss.2011.07.036,"Primary publisher, author repository, or official software/model source"
+3,murphy,"Software reflexion models: Bridging the gap between source and high-level models,",https://www.cs.ubc.ca/~murphy/papers/rm/fse95.html,Original author institutional page confirms venue and pages; no unverified DOI added
+4,li,What do we architect when we architect LLM agent systems?,https://doi.org/10.1145/3774748.3795870,"Primary publisher, author repository, or official software/model source"
+5,rv,"Introduction to runtime verification,",https://doi.org/10.1007/978-3-319-75632-5_1,"Primary publisher, author repository, or official software/model source"
+6,conformance,"Conformance checking of processes based on monitoring real behavior,",https://doi.org/10.1016/j.is.2007.07.001,"Primary publisher, author repository, or official software/model source"
+7,maggi,"Runtime verification of LTL-based declarative process models,",https://doi.org/10.1007/978-3-642-29860-8_11,RV 2011 conference; revised proceedings published in 2012
+8,agentspec,"AgentSpec: Customizable runtime enforcement for safe and reliable LLM agents,",https://doi.org/10.1145/3744916.3764546,"Primary publisher, author repository, or official software/model source"
+9,contracts,"A trace-based assurance framework for agentic AI orchestration: Contracts, testing, and governance,",https://doi.org/10.48550/arXiv.2603.18096,"Primary publisher, author repository, or official software/model source"
+10,agentops,"AgentOps: Enabling observability of LLM agents,",https://doi.org/10.48550/arXiv.2411.05285,"Primary publisher, author repository, or official software/model source"
+11,compass,"COMPASS: A process mining-based methodology for prompt analysis of large language model agents,",https://ceur-ws.org/Vol-3996/paper-5.pdf,"Primary publisher, author repository, or official software/model source"
+12,prompts,"Prompting in the wild: An empirical study of prompt evolution in software repositories,",https://doi.org/10.1109/MSR66628.2025.00106,"Primary publisher, author repository, or official software/model source"
+13,govmem,"When not to write memory: Governing false promotion from correlated agent traces,",https://doi.org/10.48550/arXiv.2607.02579,Cites arXiv v1 explicitly; acceptance comment is not substituted for unverified proceedings
+14,memarch,"MemArchitect: A policy driven memory governance layer,",https://doi.org/10.48550/arXiv.2603.18330,"Primary publisher, author repository, or official software/model source"
+15,otel,"OpenTelemetry JavaScript instrumentation,",https://opentelemetry.io/docs/languages/js/instrumentation/,"Primary publisher, author repository, or official software/model source"
+16,genaisemconv,"GenAI semantic conventions,",https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai,"Primary publisher, author repository, or official software/model source"
+17,qwenreport,"Qwen3 technical report,",https://doi.org/10.48550/arXiv.2505.09388,"Primary publisher, author repository, or official software/model source"
+18,qwen,"Qwen3-0.6B-GGUF,",https://huggingface.co/Qwen/Qwen3-0.6B-GGUF,"Primary publisher, author repository, or official software/model source"
+19,qweneight,"Qwen3-8B-GGUF,",https://huggingface.co/Qwen/Qwen3-8B-GGUF,"Primary publisher, author repository, or official software/model source"
+20,llamacpp,"llama.cpp,",https://github.com/ggml-org/llama.cpp/releases/tag/b12704,"Primary publisher, author repository, or official software/model source"
+21,taubench,"$\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains,",https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html,ICLR 2025 proceedings; public historical traces are a secondary analysis

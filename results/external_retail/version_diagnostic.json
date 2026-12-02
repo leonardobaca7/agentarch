@@ -1,0 +1,27 @@
+{
+  "historicalCommit": "7362a1708d720a4d697d042f21fd8637ea144c3b",
+  "currentCommit": "59a200c6d575d595120f1cb70fea53cef0632f6b",
+  "sourceFiles": {
+    "historical_trajectories\\gpt-4o-retail.json": "2573729600ce4ae6d7cb6f190aae91884a18239a8cebf7d25e52ccd1d92c6623",
+    "historical_trajectories\\sonnet-35-new-retail.json": "49bf22a2cf6c6a0ecf6f1feda54ec378f376b6b6e4d2cc276c50db5836d7443f"
+  },
+  "currentDataFiles": {
+    "tau_bench\\envs\\retail\\data\\orders.json": "81595d5cb28171e01133b52714b456003a9cd733cfd013c1d9d397ac0a7484c4",
+    "tau_bench\\envs\\retail\\data\\products.json": "9ee1541a51eaa14222bd418d2981eb4527ca42420e977ecfb36f72cab15ef64e",
+    "tau_bench\\envs\\retail\\data\\users.json": "351c93bce10ce26ba2c9f6a048665d7e002ccff2c1c42a9d628680e73acc5342"
+  },
+  "compatibilityDifferences": [
+    {
+      "path": "tau_bench/envs/retail/data/users.json",
+      "historical": "address.province",
+      "current": "address.state",
+      "changeCommit": "404f33e"
+    },
+    {
+      "path": "tau_bench/envs/base.py",
+      "historical": "For tasks with required outputs, reward checks delivered respond actions; otherwise it compares database states.",
+      "current": "Reward checks database state and required outputs."
+    }
+  ],
+  "interpretation": "Historical rewards are replayed with contemporaneous official code and data, not the current revision. Current-version tool responses differ from published ones. Initial diagnostic outputs are not used as the primary replay, and no session is selected by replay agreement."
+}

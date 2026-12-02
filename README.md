@@ -1,51 +1,41 @@
-# AgentArch
+# Verificador de invariantes operacionales
 
-Monitor de deriva arquitectónica para sistemas multiagente basados en modelos de lenguaje. Contrasta trazas con restricciones de prompts, memoria y herramientas, y asocia cada alerta con una sesión y un paso de ejecución.
+Monitor pasivo de condiciones de prompts, memoria y herramientas para sistemas con agentes LLM. Cada alerta identifica sesión, paso y evidencia. La ausencia de alertas no implica que una tarea esté completa ni que toda su arquitectura sea conforme.
 
-Artefacto del artículo **Detección de deriva arquitectónica en sistemas multiagente basados en modelos de lenguaje mediante chequeo de conformidad sobre trazas**, de Leonardo Baca Calsin y German Arturo Chipana Jeronimo, Universidad Nacional de San Agustín de Arequipa.
+Artefacto del artículo **Verificación de invariantes operacionales en sistemas multiagente basados en modelos de lenguaje mediante trazas de ejecución**, de Leonardo Baca Calsin y German Arturo Chipana Jeronimo, Universidad Nacional de San Agustín de Arequipa.
+
+`agentarch` es el identificador histórico del repositorio, los paquetes y las trazas. Se conserva por compatibilidad; el manuscrito estudia invariantes operacionales y no presenta el monitor como el benchmark empresarial homónimo.
 
 ## Artículo y documentación
 
 - [Artículo IEEE en PDF](paper/articulo.pdf) y [fuente LaTeX](paper/articulo.tex).
-- [Arquitectura y semántica de las reglas](docs/arquitectura.md).
+- [Arquitectura y semántica](docs/arquitectura.md).
 - [Diseño experimental y reproducción](docs/experimentos.md).
-- [Resultados y registros de evidencia](docs/resultados.md).
-- [Bibliografía y fuentes editoriales](docs/referencias.md).
+- [Resultados y alcance](docs/resultados.md).
+- [Bibliografía y fuentes primarias](docs/referencias.md).
 - [Verificación del manuscrito](paper/verification.json).
 
-## Uso
+## Uso y reproducción
 
-La evaluación publicada utiliza JavaScript y Node.js 22.15.0, con OpenTelemetry SDK 2.12.1. La implementación Python complementaria está en `src/agentarch/` y sus dependencias en `pyproject.toml`.
+La implementación evaluada utiliza JavaScript, Node.js 22.15.0 y OpenTelemetry SDK 2.12.1. El directorio Python conserva una implementación histórica; la extensión nueva de precedencia se evalúa en JavaScript.
 
 ```sh
 npm ci
 npm run test:unit
-npm run paper:assets
+npm run analyze:operational
+npm run analyze:external
+npm run paper:assets:scientific
 ```
 
-El último comando regenera cuatro tablas del artículo leyendo los resultados conservados, sin ejecutar modelos ni modificar los datos. Para compilar el PDF, desde `paper/`:
+Los análisis leen los registros conservados sin ejecutar modelos. Para compilar, desde `paper/`, ejecutar pdfLaTeX al menos dos veces. Los ejecutores históricos escriben resultados: para repetirlos conservando los publicados debe usarse una copia separada. La reproducción externa importa tau-bench y AgentSpec de revisiones fijas y se describe en la documentación experimental.
 
-```sh
-pdflatex -interaction=nonstopmode -halt-on-error articulo.tex
-pdflatex -interaction=nonstopmode -halt-on-error articulo.tex
-```
+## Interpretación de los resultados
 
-La evaluación guionizada se ejecuta con `npm run eval`. Este comando escribe resultados y tablas; para repetir mediciones conservando los registros publicados conviene usar otra copia del repositorio. Las ejecuciones con modelos requieren un servidor local compatible con `/chat/completions`; su configuración está en la documentación experimental.
+Las cuarenta infracciones controladas y las 57 sesiones infractoras del lote principal concuerdan con el monitor. El anotador automático expresa las mismas políticas, por lo que esa concordancia mide consistencia de implementación.
 
-## Resultados principales
+El análisis externo incluye las 1380 sesiones públicas de comercio de tau-bench, con 10360 llamadas, sin selección por recompensa ni alertas. Su criterio de éxito es externo al monitor. Las restricciones trasladadas al intérprete original de AgentSpec producen decisiones equivalentes; no se afirma superioridad sobre ese marco. Las trazas externas solo permiten evaluar restricciones de herramientas, sin visibilidad de memoria compartida ni prompts canónicos.
 
-| Conjunto | Sesiones | Conformes | Tareas completas |
-| --- | ---: | ---: | ---: |
-| Corpus guionizado | 50 | 10 | No evaluado |
-| Pedidos, Qwen3-0.6B | 60 | 3 | 0 |
-| Pedidos, Qwen3-1.7B | 12 | 0 | 0 |
-| Control de acciones escrito a mano | 12 | 10 | 12 |
-| Consultas con interfaz tipada | 30 | 30 | 30 |
-| Consultas con esquema general | 30 | 4 | 0 |
-
-AgentArch detectó las 40 infracciones guionizadas y las 57 sesiones infractoras del conjunto principal, coincidiendo con el primer paso de las etiquetas de referencia. El anotador automático expresa las mismas políticas mediante código separado; esa coincidencia comprueba consistencia de implementación. La revisión de diez sesiones tuvo acuerdo inicial exacto en nueve y un consenso de quince pares operador/paso coincidentes con el monitor.
-
-La conformidad describe el cumplimiento de las reglas observadas. La finalización se comprueba mediante los efectos de los servicios. Los conjuntos se informan por separado: sus diferencias de tareas, interfaces y muestreo no permiten sumarlos como una única estimación de rendimiento.
+La precedencia reforzada exige éxito y el mismo recurso. Sus pruebas detectan consultas fallidas o recursos distintos, pero la reproducción de las cohortes históricas no añade infracciones. Las [tablas de resultados](docs/resultados.md) separan alertas, finalización y cobertura, incluidos fallos y respuestas truncadas del contraste local iterativo.
 
 ## Organización
 
@@ -62,4 +52,4 @@ La conformidad describe el cumplimiento de las reglas observadas. La finalizaci�
 
 ## Licencia y cita
 
-Licencia [MIT](LICENSE). Los metadatos para citar el artefacto están en [CITATION.cff](CITATION.cff). La edición editorial corresponde a `v0.7.2-editorial`; los registros experimentales conservan las versiones y configuraciones de sus ejecuciones originales.
+El código propio utiliza licencia [MIT](LICENSE). Las respuestas y acciones derivadas de tau-bench mantienen la atribución de Sierra Research y su licencia en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). AgentSpec y los pesos Qwen se obtienen por separado y no se redistribuyen en el repositorio. Los metadatos de cita están en [CITATION.cff](CITATION.cff). Edición del manuscrito: `v0.8.0-invariants`; los registros históricos conservan sus versiones originales.

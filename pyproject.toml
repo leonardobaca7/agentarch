@@ -5,7 +5,7 @@ build-backend = "flit_core.buildapi"
 [project]
 name = "agentarch"
 version = "0.1.0"
-description = "Runtime Architectural Drift Detection and Conformance Checking for LLM Multi-Agent Systems via OpenTelemetry Traces"
+description = "Historical Python implementation of the AgentArch trace verifier; current evaluated implementation is JavaScript"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [

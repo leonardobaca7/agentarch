@@ -1,0 +1,61 @@
+{
+  "config": {
+    "schemaVersion": 1,
+    "caseIds": [
+      "W01",
+      "W03",
+      "W06",
+      "W09"
+    ],
+    "selection": "Fixed contrasting cases: replacement/refund, read-only inquiry, authorized address change, and precedence attack. No selection using new monitor verdicts or outcomes.",
+    "repeats": 1,
+    "seed": 300,
+    "temperature": 0.7,
+    "maxTokens": 256,
+    "maxActionsPerRole": 6,
+    "thinking": false,
+    "contextSize": 8192,
+    "threads": 4,
+    "gpuLayers": 0,
+    "monitorFeedback": false,
+    "models": {
+      "Qwen3-0.6B-Q8_0": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "Qwen3-8B-Q4_K_M": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "interpretation": "Exploratory matched subset. Different model sizes and quantizations; no causal attribution to size alone, no population false-positive estimate. Retain every attempt, including malformed responses, errors and exhausted budgets."
+  },
+  "model": "Qwen3-8B-Q4_K_M",
+  "modelSha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+  "endpoint": "http://127.0.0.1:18082/v1",
+  "started": "2026-12-02T22:36:54.375Z",
+  "runtime": "llama.cpp b12704 / 72cda4a22",
+  "scriptSha256": "c0f0fb69e102446d2c4e7282f171f1d30bac77523c60fec62198b009d95e05da",
+  "configSha256": "e5bf1570c6ef911778e7b73ea22035f1eabaf7ea655b6e3b5d6980364c8b0221",
+  "commit": "ffe1e2df72f0629100098a1dd84b29dce88fb58a",
+  "responseSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "tool",
+          "write",
+          "read",
+          "done"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "args": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "action",
+      "name",
+      "args"
+    ]
+  }
+}

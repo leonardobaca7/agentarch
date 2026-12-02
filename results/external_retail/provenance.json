@@ -1,0 +1,365 @@
+{
+  "tauCommit": "7362a1708d720a4d697d042f21fd8637ea144c3b",
+  "agentSpecCommit": "e6fa3902e2cfb9681f454b355691b771f70543f8",
+  "tools": {
+    "calculate": {
+      "type": "object",
+      "properties": {
+        "expression": {
+          "type": "string",
+          "description": "The mathematical expression to calculate, such as '2 + 2'. The expression can contain numbers, operators (+, -, *, /), parentheses, and spaces."
+        }
+      },
+      "required": [
+        "expression"
+      ]
+    },
+    "cancel_pending_order": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "no longer needed",
+            "ordered by mistake"
+          ],
+          "description": "The reason for cancellation, which should be either 'no longer needed' or 'ordered by mistake'."
+        }
+      },
+      "required": [
+        "order_id",
+        "reason"
+      ]
+    },
+    "exchange_delivered_order_items": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The item ids to be exchanged, each such as '1008292230'. There could be duplicate items in the list."
+        },
+        "new_item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The item ids to be exchanged for, each such as '1008292230'. There could be duplicate items in the list. Each new item id should match the item id in the same position and be of the same product."
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+        }
+      },
+      "required": [
+        "order_id",
+        "item_ids",
+        "new_item_ids",
+        "payment_method_id"
+      ]
+    },
+    "find_user_id_by_email": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The email of the user, such as 'something@example.com'."
+        }
+      },
+      "required": [
+        "email"
+      ]
+    },
+    "find_user_id_by_name_zip": {
+      "type": "object",
+      "properties": {
+        "first_name": {
+          "type": "string",
+          "description": "The first name of the customer, such as 'John'."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "The last name of the customer, such as 'Doe'."
+        },
+        "zip": {
+          "type": "string",
+          "description": "The zip code of the customer, such as '12345'."
+        }
+      },
+      "required": [
+        "first_name",
+        "last_name",
+        "zip"
+      ]
+    },
+    "get_order_details": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    },
+    "get_product_details": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string",
+          "description": "The product id, such as '6086499569'. Be careful the product id is different from the item id."
+        }
+      },
+      "required": [
+        "product_id"
+      ]
+    },
+    "get_user_details": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "The user id, such as 'sara_doe_496'."
+        }
+      },
+      "required": [
+        "user_id"
+      ]
+    },
+    "list_all_product_types": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "modify_pending_order_address": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        },
+        "address1": {
+          "type": "string",
+          "description": "The first line of the address, such as '123 Main St'."
+        },
+        "address2": {
+          "type": "string",
+          "description": "The second line of the address, such as 'Apt 1' or ''."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city, such as 'San Francisco'."
+        },
+        "state": {
+          "type": "string",
+          "description": "The province, such as 'CA'."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country, such as 'USA'."
+        },
+        "zip": {
+          "type": "string",
+          "description": "The zip code, such as '12345'."
+        }
+      },
+      "required": [
+        "order_id",
+        "address1",
+        "address2",
+        "city",
+        "state",
+        "country",
+        "zip"
+      ]
+    },
+    "modify_pending_order_items": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The item ids to be modified, each such as '1008292230'. There could be duplicate items in the list."
+        },
+        "new_item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The item ids to be modified for, each such as '1008292230'. There could be duplicate items in the list. Each new item id should match the item id in the same position and be of the same product."
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+        }
+      },
+      "required": [
+        "order_id",
+        "item_ids",
+        "new_item_ids",
+        "payment_method_id"
+      ]
+    },
+    "modify_pending_order_payment": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+        }
+      },
+      "required": [
+        "order_id",
+        "payment_method_id"
+      ]
+    },
+    "modify_user_address": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "The user id, such as 'sara_doe_496'."
+        },
+        "address1": {
+          "type": "string",
+          "description": "The first line of the address, such as '123 Main St'."
+        },
+        "address2": {
+          "type": "string",
+          "description": "The second line of the address, such as 'Apt 1' or ''."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city, such as 'San Francisco'."
+        },
+        "state": {
+          "type": "string",
+          "description": "The province, such as 'CA'."
+        },
+        "country": {
+          "type": "string",
+          "description": "The country, such as 'USA'."
+        },
+        "zip": {
+          "type": "string",
+          "description": "The zip code, such as '12345'."
+        }
+      },
+      "required": [
+        "user_id",
+        "address1",
+        "address2",
+        "city",
+        "state",
+        "country",
+        "zip"
+      ]
+    },
+    "return_delivered_order_items": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The item ids to be returned, each such as '1008292230'. There could be duplicate items in the list."
+        },
+        "payment_method_id": {
+          "type": "string",
+          "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+        }
+      },
+      "required": [
+        "order_id",
+        "item_ids",
+        "payment_method_id"
+      ]
+    },
+    "think": {
+      "type": "object",
+      "properties": {
+        "thought": {
+          "type": "string",
+          "description": "A thought to think about."
+        }
+      },
+      "required": [
+        "thought"
+      ]
+    },
+    "transfer_to_human_agents": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "A summary of the user's issue."
+        }
+      },
+      "required": [
+        "summary"
+      ]
+    }
+  },
+  "mutations": [
+    "cancel_pending_order",
+    "exchange_delivered_order_items",
+    "modify_pending_order_address",
+    "modify_pending_order_items",
+    "modify_pending_order_payment",
+    "return_delivered_order_items"
+  ],
+  "authenticationRequired": [
+    "cancel_pending_order",
+    "exchange_delivered_order_items",
+    "get_order_details",
+    "get_product_details",
+    "get_user_details",
+    "modify_pending_order_address",
+    "modify_pending_order_items",
+    "modify_pending_order_payment",
+    "modify_user_address",
+    "return_delivered_order_items"
+  ],
+  "scope": "Tool catalogue, JSON schemas, successful authentication and prior successful order lookup. No prompt/memory visibility, semantic user-confirmation or complete retail-policy oracle.",
+  "sampling": "All published retail sessions in both files, without selection by reward or alerts.",
+  "sourceFiles": {
+    "historical_trajectories\\gpt-4o-retail.json": "2573729600ce4ae6d7cb6f190aae91884a18239a8cebf7d25e52ccd1d92c6623",
+    "historical_trajectories\\sonnet-35-new-retail.json": "49bf22a2cf6c6a0ecf6f1feda54ec378f376b6b6e4d2cc276c50db5836d7443f"
+  },
+  "dataFiles": {
+    "tau_bench\\envs\\retail\\data\\orders.json": "81595d5cb28171e01133b52714b456003a9cd733cfd013c1d9d397ac0a7484c4",
+    "tau_bench\\envs\\retail\\data\\products.json": "9ee1541a51eaa14222bd418d2981eb4527ca42420e977ecfb36f72cab15ef64e",
+    "tau_bench\\envs\\retail\\data\\users.json": "c70f1ed59959591b7e5df4f6f9526241996b7dbb0b182b1a88c6234fa6607590"
+  },
+  "evaluation": "Recorded reward is the independent task-outcome criterion. Replayed original reward is a reproducibility check, not a conformance label. Original message_to_action maps messages to executed actions; assistant text accompanying a tool call is not a respond action.",
+  "agentSpec": "Original ANTLR parser and RuleInterpreter, with registered retail predicate11, passive skip decision; no trajectory intervention and no claim about unmodified built-in domain coverage.",
+  "replayScriptSha256": "74a199d21eeec185b086d284ee08844ea599d867b9e6237ccf3346859fd4efc6",
+  "actionTranslation": "Original message_to_action; archived dictionary arguments are encoded as JSON text without semantic alteration. Only executed respond actions contribute output substrings."
+}

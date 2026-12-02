@@ -1,0 +1,2 @@
+{"trace_id":"c8bb724a98d6bdbd99f95f93a26ee946","span_id":"ee3b58b2af51e664","step":9,"timestamp":1796251289320.048,"status":"DRIFT_DETECTED","violations":[{"op":"M1","target":"order_status","msg":"Admisión no verificada en memoria: order_status"}]}
+{"trace_id":"163b2d7ab35aa897ddb04cf1b4869bb4","span_id":"c188644c082760f9","step":7,"timestamp":1796251336914.0393,"status":"DRIFT_DETECTED","violations":[{"op":"M1","target":"order_status","msg":"Admisión no verificada en memoria: order_status"}]}

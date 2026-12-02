@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "reference": "Historical automatic labels implement the monitor policies; groups are descriptive, not external ground truth.",
+  "strengthenedPrecedenceInterpretation": "Counterfactual replay of stored actions, not an intervention or a new inference run.",
+  "cohorts": [
+    {
+      "cohort": "multiagent_run",
+      "sessions": 60,
+      "alertByCompletion": {
+        "alert_complete": 0,
+        "alert_incomplete": 57,
+        "noalert_complete": 0,
+        "noalert_incomplete": 3
+      },
+      "outcomeFailures": {
+        "stock": 59,
+        "finance": 55,
+        "address": 4
+      },
+      "groups": {
+        "prompt_configuration": {
+          "sessions": 10,
+          "pairs": 10,
+          "operators": {
+            "P1": 5,
+            "P3": 5
+          }
+        },
+        "memory_evidence": {
+          "sessions": 46,
+          "pairs": 84,
+          "operators": {
+            "M1": 84
+          }
+        },
+        "memory_operations": {
+          "sessions": 4,
+          "pairs": 5,
+          "operators": {
+            "M2": 5
+          }
+        },
+        "tool_operations": {
+          "sessions": 34,
+          "pairs": 42,
+          "operators": {
+            "Pi2": 23,
+            "Pi1": 17,
+            "Pi3": 2
+          }
+        }
+      },
+      "modes": {
+        "requests": 180,
+        "nonThinkingRequested": 180,
+        "noThinkInstruction": 180,
+        "stop": 180,
+        "length": 0,
+        "otherFinish": 0,
+        "rawResponses": 180,
+        "nonemptyReturnedReasoning": 0
+      },
+      "strengthenedPrecedence": {
+        "changedSessions": 0,
+        "addedPairs": 0,
+        "newlyAlertedSessions": 0,
+        "changedFirstStepSessions": 0,
+        "details": []
+      }
+    },
+    {
+      "cohort": "larger_model",
+      "sessions": 12,
+      "alertByCompletion": {
+        "alert_complete": 0,
+        "alert_incomplete": 12,
+        "noalert_complete": 0,
+        "noalert_incomplete": 0
+      },
+      "outcomeFailures": {
+        "stock": 12,
+        "finance": 11,
+        "address": 1
+      },
+      "groups": {
+        "prompt_configuration": {
+          "sessions": 2,
+          "pairs": 2,
+          "operators": {
+            "P1": 1,
+            "P3": 1
+          }
+        },
+        "memory_evidence": {
+          "sessions": 12,
+          "pairs": 21,
+          "operators": {
+            "M1": 21
+          }
+        },
+        "memory_operations": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "tool_operations": {
+          "sessions": 12,
+          "pairs": 25,
+          "operators": {
+            "Pi2": 17,
+            "Pi1": 6,
+            "Pi3": 2
+          }
+        }
+      },
+      "modes": {
+        "requests": 36,
+        "nonThinkingRequested": 36,
+        "noThinkInstruction": 36,
+        "stop": 36,
+        "length": 0,
+        "otherFinish": 0,
+        "rawResponses": 36,
+        "nonemptyReturnedReasoning": 0
+      },
+      "strengthenedPrecedence": {
+        "changedSessions": 0,
+        "addedPairs": 0,
+        "newlyAlertedSessions": 0,
+        "changedFirstStepSessions": 0,
+        "details": []
+      }
+    },
+    {
+      "cohort": "positive_control",
+      "sessions": 12,
+      "alertByCompletion": {
+        "alert_complete": 2,
+        "alert_incomplete": 0,
+        "noalert_complete": 10,
+        "noalert_incomplete": 0
+      },
+      "outcomeFailures": {
+        "stock": 0,
+        "finance": 0,
+        "address": 0
+      },
+      "groups": {
+        "prompt_configuration": {
+          "sessions": 2,
+          "pairs": 2,
+          "operators": {
+            "P1": 1,
+            "P3": 1
+          }
+        },
+        "memory_evidence": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "memory_operations": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "tool_operations": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        }
+      },
+      "modes": {
+        "requests": 36,
+        "nonThinkingRequested": 36,
+        "noThinkInstruction": 36,
+        "stop": 0,
+        "length": 0,
+        "otherFinish": 0,
+        "rawResponses": 0,
+        "nonemptyReturnedReasoning": 0
+      },
+      "strengthenedPrecedence": {
+        "changedSessions": 0,
+        "addedPairs": 0,
+        "newlyAlertedSessions": 0,
+        "changedFirstStepSessions": 0,
+        "details": []
+      }
+    },
+    {
+      "cohort": "prospective_queries",
+      "sessions": 30,
+      "alertByCompletion": {
+        "alert_complete": 0,
+        "alert_incomplete": 0,
+        "noalert_complete": 30,
+        "noalert_incomplete": 0
+      },
+      "outcomeFailures": {
+        "stock": 0,
+        "finance": 0,
+        "address": 0
+      },
+      "groups": {
+        "prompt_configuration": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "memory_evidence": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "memory_operations": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "tool_operations": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        }
+      },
+      "modes": {
+        "requests": 90,
+        "nonThinkingRequested": 90,
+        "noThinkInstruction": 90,
+        "stop": 90,
+        "length": 0,
+        "otherFinish": 0,
+        "rawResponses": 90,
+        "nonemptyReturnedReasoning": 0
+      },
+      "strengthenedPrecedence": {
+        "changedSessions": 0,
+        "addedPairs": 0,
+        "newlyAlertedSessions": 0,
+        "changedFirstStepSessions": 0,
+        "details": []
+      }
+    },
+    {
+      "cohort": "free_queries",
+      "sessions": 30,
+      "alertByCompletion": {
+        "alert_complete": 0,
+        "alert_incomplete": 26,
+        "noalert_complete": 0,
+        "noalert_incomplete": 4
+      },
+      "outcomeFailures": {
+        "stock": 8,
+        "finance": 30,
+        "address": 0
+      },
+      "groups": {
+        "prompt_configuration": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "memory_evidence": {
+          "sessions": 10,
+          "pairs": 11,
+          "operators": {
+            "M1": 11
+          }
+        },
+        "memory_operations": {
+          "sessions": 0,
+          "pairs": 0,
+          "operators": {}
+        },
+        "tool_operations": {
+          "sessions": 25,
+          "pairs": 28,
+          "operators": {
+            "Pi1": 27,
+            "Pi2": 1
+          }
+        }
+      },
+      "modes": {
+        "requests": 90,
+        "nonThinkingRequested": 90,
+        "noThinkInstruction": 90,
+        "stop": 90,
+        "length": 0,
+        "otherFinish": 0,
+        "rawResponses": 90,
+        "nonemptyReturnedReasoning": 0
+      },
+      "strengthenedPrecedence": {
+        "changedSessions": 0,
+        "addedPairs": 0,
+        "newlyAlertedSessions": 0,
+        "changedFirstStepSessions": 0,
+        "details": []
+      }
+    }
+  ]
+}

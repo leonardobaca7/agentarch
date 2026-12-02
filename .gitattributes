@@ -2,3 +2,13 @@
 results/consolidated_analysis/revision_Leonardo.csv -text
 results/consolidated_analysis/revision_German.csv -text
 results/consolidated_analysis/consenso_revision.csv -text
+
+# Reproducible bytes for newly captured experimental evidence.
+results/external_retail/*.json -text
+results/external_retail/*.jsonl -text
+results/iterative_06b/*.json -text
+results/iterative_06b/*.jsonl -text
+results/iterative_8b/*.json -text
+results/iterative_8b/*.jsonl -text
+results/iterative_8b_connection_failure/*.json -text
+results/iterative_8b_connection_failure/*.jsonl -text

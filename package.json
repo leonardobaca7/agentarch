@@ -1,7 +1,7 @@
 {
   "name": "agentarch",
   "version": "0.1.0",
-  "description": "Runtime Architectural Drift Detection and Conformance Checking for LLM Multi-Agent Systems via OpenTelemetry Traces",
+  "description": "Passive runtime verification of operational invariants for LLM multi-agent systems using execution traces",
   "main": "src/agentarch/index.js",
   "scripts": {
     "test": "node experiments/run_evaluation.js",
@@ -21,7 +21,8 @@
     "paper:assets": "node experiments/build_paper_assets.js",
     "analyze:operational": "node experiments/analyze_operational_evidence.js",
     "analyze:external": "node experiments/analyze_external_retail.js",
-    "eval:iterative": "node experiments/run_iterative_evaluation.js"
+    "eval:iterative": "node experiments/run_iterative_evaluation.js",
+    "paper:assets:scientific": "node experiments/build_scientific_assets.js"
   },
   "keywords": [
     "multi-agent-systems",

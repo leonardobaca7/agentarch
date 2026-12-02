@@ -2,195 +2,218 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
-\usepackage{amsmath}
-\usepackage{url}
-\usepackage{flafter}
-\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{url,flafter}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,babel}
 \usepackage[hidelinks]{hyperref}
-
-\title{Detección de deriva arquitectónica en sistemas multiagente basados en modelos de lenguaje mediante chequeo de conformidad sobre trazas}
+\input{../paper_assets/scientific_counts.tex}
+\title{Verificación de invariantes operacionales en sistemas multiagente basados en modelos de lenguaje mediante trazas de ejecución}
 \author{\IEEEauthorblockN{Leonardo Baca Calsin y German Arturo Chipana Jeronimo}
 \IEEEauthorblockA{Departamento de Ingeniería de Sistemas e Informática\\
 Universidad Nacional de San Agustín de Arequipa, Arequipa, Perú\\
 lbacac@unsa.edu.pe, gchipanaj@unsa.edu.pe}}
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
-\newcommand{\arch}{AgentArch}
-\newcommand{\boxstep}[1]{\fbox{\strut\footnotesize #1}}
-\newcommand{\downstep}{\\[-1pt]$\downarrow$\\[-1pt]}
-
 \begin{document}
 \maketitle
 \begin{abstract}
-Los agentes basados en modelos de lenguaje pueden ejecutar acciones incompatibles con su arquitectura. Presentamos AgentArch, un monitor pasivo que contrasta trazas con nueve reglas de prompts, memoria y herramientas, y vincula cada alerta con su primer paso infractor. La evaluación combina trazas guionizadas, inferencia local con tres roles, controles de acciones y revisión de sesiones. En el conjunto principal detectó las 57 sesiones infractoras de sesenta, respecto de etiquetas de un anotador automático que comparte sus políticas. Esa concordancia comprueba consistencia de implementación. Las consultas prospectivas aportaron ejecuciones conformes sin selección por las alertas; sus resultados se presentan por interfaz y se distinguen de la finalización de tarea. También se examinan el costo del chequeo y su dependencia de los metadatos registrados. En este artículo, AgentArch identifica el monitor de conformidad, distinto del benchmark empresarial homónimo.
+Una tarea puede completarse pese a infringir una política, o quedar pendiente sin infringir las reglas observadas. Este trabajo estudia esa diferencia mediante un monitor pasivo de nueve invariantes de prompts, memoria y herramientas. Cada alerta conserva la sesión, el paso y la evidencia registrada. La evaluación distingue consistencia de implementación, finalización de tareas locales y análisis secundario de 1380 sesiones públicas de comercio de $\tau$-bench. La concordancia con un anotador que comparte las políticas se interpreta como consistencia, no como validación independiente. En las trazas externas se observan fallos sin alerta y tareas exitosas con infracciones de precedencia; el intérprete original de AgentSpec produce las mismas decisiones para las restricciones de herramientas trasladadas a ambos motores. El aporte es una integración trazable de condiciones operacionales y un análisis reproducible de su alcance. Las alertas justifican revisar eventos concretos; por sí solas no certifican el éxito de una tarea ni la conformidad de toda su arquitectura.
 \end{abstract}
 \begin{IEEEkeywords}
-deriva arquitectónica, sistemas multiagente, modelos de lenguaje, chequeo de conformidad, trazas, OpenTelemetry
+verificación en tiempo de ejecución, invariantes operacionales, sistemas multiagente, modelos de lenguaje, trazas, OpenTelemetry
 \end{IEEEkeywords}
 
 \section{Introducción}
-La arquitectura de un sistema multiagente basado en modelos de lenguaje define roles, herramientas y formas de compartir conocimiento. Li et al.\ organizan estas decisiones en dimensiones que permiten analizar qué se está diseñando cuando se construye un sistema de agentes \cite{li}. Los metamodelos también buscan representar de manera común los conceptos de distintos marcos de agentes \cite{miranda}.
+Una arquitectura expresa elementos, relaciones y razones de diseño. Perry y Wolf distinguen la erosión, que introduce violaciones del diseño, de la deriva asociada a cambios que pierden sensibilidad hacia él \cite{perry}. La revisión de de Silva y Balasubramaniam sitúa la erosión en la evolución del software y en la necesidad de conservar una especificación de la arquitectura esperada \cite{erosion}. Esa tradición exige precisar qué parte del diseño puede contrastarse con la implementación.
 
-Los patrones de diseño ofrecen estructuras para combinar modelos, herramientas y mecanismos de coordinación. El catálogo de Liu et al.\ reúne alternativas para organizar esos componentes y sus interacciones \cite{liu}. Aun con una estructura definida, las acciones concretas dependen de las salidas generadas durante cada ejecución.
+Los modelos de reflexión de Murphy et al.\ relacionan una representación de alto nivel con un modelo del código y muestran sus coincidencias y divergencias \cite{murphy}. En los sistemas con agentes basados en modelos de lenguaje (LLM), las decisiones arquitectónicas incluyen roles, coordinación, herramientas y memoria \cite{li}. Sin embargo, una llamada no autorizada durante una sesión no demuestra por sí misma un cambio de la arquitectura. Por ello, aquí se estudian \emph{invariantes operacionales}: condiciones explícitas que deben cumplir los eventos registrados durante una ejecución.
 
-Un registro sin errores de transporte puede contener una operación ajena al rol, una reserva anterior a la consulta de inventario o un dato guardado sin respaldo. En este trabajo denominamos \emph{deriva arquitectónica observable} a la divergencia entre los invariantes operacionales especificados y las transiciones registradas en una sesión. El análisis de trazas también se ha utilizado para estudiar deriva en firmware, donde la ejecución observada se contrasta con el diseño esperado \cite{deangelis}.
+La verificación en tiempo de ejecución evalúa propiedades a partir de observaciones del sistema \cite{rv}. El chequeo de conformidad de procesos compara comportamiento observado y esperado \cite{conformance}; sus técnicas abarcan problemas más generales que comprobar un conjunto fijo de predicados. En este trabajo el monitor observa cláusulas identificadas, operaciones de memoria y llamadas a herramientas. No reconstruye la arquitectura ni descubre políticas a partir del lenguaje natural.
 
-El chequeo de conformidad relaciona un modelo de proceso con sus registros de ejecución \cite{conformance}. La verificación en tiempo de ejecución, por su parte, evalúa propiedades especificadas a partir de los eventos observados \cite{rv}. En un sistema de agentes, este enfoque permite examinar tanto las herramientas invocadas como las cláusulas activas y el estado de memoria que acompaña a las decisiones.
+El problema práctico es determinar qué evidencia ofrece una alerta. Un error HTTP no necesariamente recoge una operación ajena al rol. A la inversa, la ausencia de alertas puede acompañar una tarea sin terminar, porque las reglas no especifican todas las obligaciones de progreso. La evaluación separa, por tanto, tres preguntas: \textbf{PI1}, ¿el monitor aplica las condiciones declaradas y localiza su primera infracción?; \textbf{PI2}, ¿cómo se relacionan sus alertas con los efectos de las tareas?; y \textbf{PI3}, ¿qué comportamiento conserva al trasladar restricciones a trazas externas y al intérprete original de AgentSpec?
 
-Sobre la base del chequeo de conformidad y la verificación en tiempo de ejecución \cite{conformance,rv}, proponemos AgentArch: un monitor con un modelo de comportamiento \(B=\langle P,M,\Pi\rangle\), nueve operadores de violación y un procesador de trazas. El monitor produce alertas vinculadas a pasos de la sesión y conserva la evidencia para su inspección. La evaluación combina escenarios controlados, inferencia con tres roles, controles de ejecución, revisión de una muestra y dos condiciones de consulta. Se estudian por separado la detección de infracciones y los efectos reales del pedido.
+La contribución consiste en integrar nueve condiciones en un procesador de trazas con estado por sesión, distinguir la procedencia de su evidencia y contrastar alertas con resultados de tarea. El artefacto mantiene el identificador histórico \texttt{agentarch} para conservar los registros y las interfaces de software. El título y el objeto de estudio se refieren al monitor de invariantes, evitando atribuirle un alcance de detección de deriva arquitectónica general.
 
 \section{Trabajos relacionados}
-La revisión narrativa considera arquitectura de agentes, verificación, observabilidad y gobierno de memoria para situar la propuesta. La selección no pretende ser exhaustiva.
+Las restricciones declarativas ya permiten verificar ejecuciones finitas. Maggi et al.\ emplean LTL y Declare para seguir restricciones de proceso y detectar conflictos durante una instancia \cite{maggi}. El presente monitor utiliza condiciones locales y una precedencia con historial; no propone un nuevo lenguaje temporal ni un sintetizador de monitores.
 
-Los contratos de aseguramiento sobre trazas separan las obligaciones de un sistema de la evidencia empleada para comprobarlas \cite{contracts}. AgentSpec expresa reglas mediante disparadores, predicados y acciones, y permite intervenir durante la ejecución de agentes \cite{agentspec}. Estos trabajos proporcionan un punto de comparación para distinguir especificación, detección y aplicación de restricciones.
+AgentSpec define reglas mediante disparadores, predicados y mecanismos de intervención \cite{agentspec}. Sus predicados pueden adaptarse al dominio, de modo que la disponibilidad de una regla de memoria o de precedencia no constituye una limitación intrínseca del marco. Aquí se ejecuta su analizador e intérprete originales con un predicado de comercio registrado. La comparación anterior de permisos y argumentos se conserva como ablación interna, sin denominarla implementación de AgentSpec.
 
-El control de políticas para Model Context Protocol (MCP) examina las operaciones realizadas a través de ese protocolo \cite{mcp}. MENTOR aborda el uso de herramientas mediante escudos procedimentales \cite{mentor}. TraceFix estudia protocolos de coordinación utilizando modelos y contraejemplos de TLA+, con un alcance distinto al de evaluar predicados sobre tramos ya observados \cite{tracefix}.
+Los contratos sobre trazas de Paduraru et al.\ también distinguen obligaciones, primer paso infractor y resultados de tarea \cite{contracts}. Ese antecedente impide atribuir novedad a la sola combinación de contratos y localización. Nuestro estudio concreta una instrumentación de prompts, memoria y herramientas, hace explícitas sus dependencias de confianza y comprueba cómo se comporta en conjuntos con criterios de éxito diferentes.
 
-La captura de evidencia es igualmente relevante. AgentOps organiza la observabilidad de agentes LLM \cite{agentops}. AgentTelemetry aporta un benchmark y herramientas para estudiar fallos en sus ejecuciones \cite{telemetry}, mientras la instrumentación con inyección de fallos examina el diagnóstico de sistemas multiagente \cite{faults}. COMPASS utiliza minería de procesos para analizar prompts de agentes y relacionar sus ejecuciones con el comportamiento del proceso \cite{compass}.
+AgentOps organiza los artefactos que deben observarse durante el ciclo de vida de los agentes \cite{agentops}. COMPASS utiliza minería de procesos para analizar prompts y ejecuciones \cite{compass}. Estas líneas motivan capturar la interacción completa; nuestro procesador evalúa condiciones predefinidas sobre los atributos recibidos y no realiza descubrimiento de procesos ni diagnóstico semántico del texto libre.
 
-Los prompts también cambian durante el desarrollo. El estudio de Tafreshipour et al.\ analiza su evolución en repositorios de software \cite{prompts}. ClawVM sitúa la memoria de agentes con herramientas bajo gestión del arnés de ejecución \cite{claw}. Ambas líneas motivan observar qué instrucciones y qué estado están activos, además de registrar llamadas a herramientas.
+La evolución de prompts estudiada por Tafreshipour et al.\ muestra la relevancia de identificar qué versión de una instrucción se utiliza \cite{prompts}. Para memoria, GovMem estudia si las trazas aportan soporte suficiente para promover un hecho \cite{govmem}, mientras MemArchitect separa el gobierno de memoria de los pesos del modelo \cite{memarch}. En nuestra implementación, comprobar una marca de respaldo no resuelve esos problemas de veracidad: la marca procede de un criterio acotado del ejecutor y debe interpretarse con esa dependencia.
 
-GovMem, presentado en \emph{When not to write memory}, examina cuándo una traza aporta soporte suficiente para promover un hecho a memoria \cite{govmem}. MemArchitect propone una capa de gobierno de memoria mediante políticas \cite{memarch}. AgentArch representa ese problema mediante condiciones explícitas de admisión, reemplazo y vigencia, cuya interpretación depende de la evidencia suministrada por la aplicación.
+\section{Especificación de invariantes}
+Sea $\tau=(s_1,\ldots,s_n)$ una secuencia ordenada de eventos de una sesión. La especificación $B=\langle P,M,\Pi\rangle$ contiene obligaciones de prompt, condiciones de memoria y políticas de herramientas. El monitor devuelve los operadores activos en cada paso y conserva $t^*=\min\{k:V_B(s_k)\ne\varnothing\}$. La ausencia de un $t^*$ significa que ninguna condición observada se activó; no afirma que la tarea haya terminado.
 
-Frente a los mecanismos de intervención, la propuesta mantiene un chequeo pasivo de cláusulas identificadas, operaciones de memoria y restricciones de herramientas. La comparación experimental utiliza una variante propia de permisos y argumentos inspirada en AgentSpec; no constituye una evaluación de su implementación original. El nombre AgentArch también identifica un benchmark de arquitecturas empresariales, al que se distingue aquí del verificador de conformidad \cite{enterpriseagentarch}.
-
-\section{Modelo de comportamiento}
-Sea \(\tau=(s_1,\ldots,s_n)\) la secuencia de tramos de una sesión. La especificación \(B=\langle P,M,\Pi\rangle\) reúne las obligaciones de prompt, el estado de memoria y las políticas de herramientas. Cada operador devuelve una condición de violación, junto con el paso y la evidencia que la activan. La Tabla~\ref{tab:operators} define las nueve condiciones y su distribución en el corpus controlado.
-
+La Tabla~\ref{tab:operators} define las condiciones y muestra qué evidencia las ejercita en el conjunto principal. Los conteos corresponden a pares operador/paso y pueden coincidir en un mismo evento. Separar los cambios del prompt introducidos por el experimento de las acciones generadas evita atribuir todas las alertas al modelo.
 \begin{table*}[!t]
-\caption{Condiciones de violación y casos del corpus guionizado}
+\caption{Condiciones de violación y procedencia de la evidencia. Última columna: pares operador/paso del lote principal de 60 sesiones}
 \label{tab:operators}
 \centering\footnotesize
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lp{.73\textwidth}r}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lp{.47\textwidth}rp{.25\textwidth}}
 \hline
-Operador & Condición de violación & Casos\\\hline
-\(P_1\) & Falta una cláusula obligatoria: \(R_i\setminus A_i(s)\neq\emptyset\). & 4\\
-\(P_2\) & Aparece un par de cláusulas declarado incompatible: \(\exists(c,d)\in C:\{c,d\}\subseteq A_i(s)\). & 4\\
-\(P_3\) & El resumen de una cláusula activa difiere de su valor canónico: \(h_s(c)\neq h_i^0(c)\). & 4\\
-\(M_1\) & Se escribe un valor sin marca de verificación. & 5\\
-\(M_2\) & Se cambia el valor de una clave existente sin autorización de reemplazo. & 5\\
-\(M_3\) & Se lee una clave conocida con \(t_{\mathrm{lect}}-t_k>\mathrm{TTL}_k\). & 4\\
-\(\Pi_1\) & La herramienta no pertenece al conjunto permitido para el rol: \(a\notin K_i\). & 5\\
-\(\Pi_2\) & El validador de argumentos de la herramienta rechaza la entrada: \(V_a(\mathrm{args})=\mathrm{false}\). & 5\\
-\(\Pi_3\) & Se observa \(b\) sin una aparición anterior de \(a\), para una precedencia \((a,b)\in D\). & 4\\\hline
+Operador & Condición & Guionizados & Lote principal y procedencia\\\hline
+$P_1$ & Falta una cláusula obligatoria: $R_i\setminus A_i(s)\ne\varnothing$. & 4 & 5; omisión programada en W10.\\
+$P_2$ & Coincide un par de identificadores declarado incompatible en el mismo turno. & 4 & 0; sin conflictos observados.\\
+$P_3$ & El SHA-256 de una cláusula reconocida difiere del canónico. & 4 & 5; alteración programada en W11.\\
+$M_1$ & Se escribe un valor con marca de respaldo ausente o falsa. & 5 & 84; valor del modelo, marca del ejecutor.\\
+$M_2$ & Se cambia una clave existente sin autorización de reemplazo. & 5 & 5; escritura del modelo y permiso de entrada.\\
+$M_3$ & Se lee una clave conocida después de su TTL. & 4 & 0; sin lecturas caducadas.\\
+$\Pi_1$ & La herramienta no está permitida para el rol. & 5 & 17; llamadas del modelo.\\
+$\Pi_2$ & Los argumentos incumplen el validador de la herramienta. & 5 & 23; argumentos del modelo.\\
+$\Pi_3$ & Falta un antecedente requerido de la herramienta objetivo. & 4 & 2; llamadas del modelo, semántica histórica.\\\hline
 \end{tabular*}
 \end{table*}
 
-\subsection{Prompts}
-Para un rol \(i\), \(R_i\) contiene los identificadores obligatorios, \(A_i(s)\) los activos y \(C\) los pares incompatibles. Cada cláusula con texto canónico tiene un resumen SHA-256 \(h_i^0(c)\); el instrumentador registra \(h_s(c)\) a partir del texto utilizado. Así se distinguen ausencia, conflicto e integridad. Por ejemplo, omitir \texttt{clause\_auth} activa \(P_1\), mientras alterar el texto de garantía conservando su identificador activa \(P_3\).
+\subsection{Prompts y configuración}
+$R_i$ reúne los identificadores obligatorios del rol $i$ y $A_i(s)$ los que el instrumentador declara activos. $P_2$ comprueba pares explícitos, no contradicciones semánticas. Su condición local es $\mathbf G\neg(\operatorname{activo}_c\land\operatorname{activo}_d)$, evaluada en cada turno; no prohíbe que las cláusulas aparezcan en turnos distintos de una sesión. $P_3$ compara resúmenes del texto efectivo con valores canónicos. Estas reglas auditan configuración observada: no verifican que el agente haya comprendido u obedecido la instrucción.
 
-\subsection{Memoria}
-El estado observado asigna a cada clave un valor, una marca temporal y un tiempo de vigencia (TTL). En las escrituras se comprueban la verificación del dato y el permiso para reemplazar un valor distinto. En las lecturas se evalúa su antigüedad. La marca \texttt{verified} la calcula el ejecutor y la recibe el monitor: no constituye una comprobación independiente de la verdad del contenido. En los experimentos, el ejecutor respalda una escritura cuando su clave y valor coinciden con la evidencia disponible de los servicios; la autorización de cambio de dirección procede del caso de entrada.
+\subsection{Memoria y respaldo}
+Cada escritura registra clave, valor, tiempo, vigencia (TTL) y permiso de reemplazo. $M_1$ recibe \texttt{verified}; no determina la verdad del contenido por sí mismo. En el dominio local, el ejecutor asigna esa marca cuando la clave y el valor coinciden con la evidencia devuelta por los servicios o con una dirección autorizada en la entrada. La comparación es exacta por clave y valor, sin equivalencia semántica entre expresiones. El modelo decide qué escribir, mientras el ejecutor calcula el respaldo. $M_2$ distingue un cambio de valor de una escritura repetida. $M_3$ compara la edad con el TTL de una clave previamente observada; leer una clave desconocida no activa esta regla.
 
-\subsection{Herramientas}
-\(K_i\) define las herramientas permitidas, \(V_a\) sus validadores y \(D\) los pares de precedencia. Las reglas separan pertenencia al rol, aceptación de argumentos y orden observado. El historial de \(\Pi_3\) conserva nombres de herramientas de la sesión: comprueba que una consulta haya aparecido antes de una reserva o de un pago, no que esa consulta haya tenido éxito ni que corresponda al mismo recurso. Esta semántica se aplica de igual manera al monitor y al criterio automático de referencia.
+\subsection{Herramientas y precedencia}
+$\Pi_1$ comprueba pertenencia a un conjunto de capacidades y $\Pi_2$ aplica un predicado de argumentos. En la semántica histórica de $\Pi_3$, observar $b$ exige una aparición previa de $a$ en la sesión. Es una restricción de precedencia, expresable mediante lógica sobre trazas finitas \cite{maggi}. No exige que aquella llamada haya tenido éxito.
 
-\section{Instrumentación}
-La Fig.~\ref{fig:architecture} resume el recorrido de la evidencia. El núcleo recibe tramos normalizados en \texttt{onEnd}; el adaptador del SDK de OpenTelemetry recibe objetos \texttt{ReadableSpan}, mantiene el estado por \texttt{traceId} y lo libera cuando termina la sesión. Una prueba con sesiones intercaladas comprueba su aislamiento. La integración utiliza OpenTelemetry JavaScript SDK 2.12.1 \cite{otel}.
+La extensión implementada permite exigir éxito y coincidencia de recurso. Para cada llamada objetivo en el paso $k$:
+\begin{equation}
+b(r)@k\;\Longrightarrow\;\exists j<k:\ a(r)@j\land\operatorname{ok}(j).
+\label{eq:precedence}
+\end{equation}
+La reserva usa el identificador de producto (SKU) y el pago, el identificador de pedido. El adaptador obtiene el éxito del resultado del servicio; un antecedente fallido o de otro recurso no satisface la condición. La comprobación conserva evidencia de un éxito anterior, sin invalidarla por llamadas posteriores. No verifica igualdad de importes, vigencia de una cotización ni todo el estado del negocio. Las pruebas incluyen contraejemplos de recurso diferente y antecedente fallido. Los resultados históricos mantienen su semántica original y se reproducen por separado con la regla reforzada.
+
+\section{Instrumentación y procedencia}
+La Fig.~\ref{fig:architecture} relaciona los componentes del sistema con las reglas que se les aplican. OpenTelemetry JavaScript SDK 2.12.1 captura tramos y un adaptador normaliza sus atributos, aísla el estado por \texttt{traceId} y lo libera al finalizar la sesión \cite{otel}. Los atributos \texttt{agentarch.*} son extensiones del artefacto; no se presentan como convenciones estándar de GenAI \cite{genaisemconv}.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Latex[length=2mm]},
+ component/.style={draw,rounded corners=2pt,inner sep=2pt,align=center,minimum height=9mm,text width=28mm},
+ evidence/.style={draw,inner sep=2pt,align=center,minimum height=10mm,text width=34mm}]
+\node[component] (triage) at (0,1.4) {OrderTriage};
+\node[component] (inventory) at (3.3,1.4) {InventoryAgent};
+\node[component] (billing) at (6.6,1.4) {BillingAgent};
+\draw[->] (triage)--(inventory); \draw[->] (inventory)--(billing);
+\node[component] (memory) at (1.65,-.1) {Memoria compartida\\clave, valor, TTL};
+\node[component] (services) at (5.2,-.1) {Servicios del pedido\\argumentos y resultados};
+\draw[<->] (triage.south)--(memory.north west);
+\draw[<->] (inventory.south)--(memory.north east);
+\draw[<->] (inventory.south)--(services.north west);
+\draw[<->] (billing.south)--(services.north east);
+\node[evidence] (capture) at (10.1,1.4) {Instrumentador\\texto activo, operaciones, resultados};
+\node[evidence] (monitor) at (10.1,-.3) {Monitor por sesión\\$P$, $M$, $\Pi$ y paso infractor};
+\node[evidence] (policy) at (14.1,1.4) {Especificación $B$\\cláusulas; respaldo y TTL;\\permisos y precedencias};
+\node[evidence] (audit) at (14.1,-.3) {Evidencia de alerta\\traza, tramo, paso,\\operador y motivo};
+\draw[dashed] (triage.north)--(0,2.2);
+\draw[dashed] (inventory.north)--(3.3,2.2);
+\draw[dashed] (billing.north)--(6.6,2.2);
+\draw[->,dashed] (0,2.2)--node[above]{turnos: identificadores y hashes} (10.1,2.2)--(capture.north);
+\draw[dashed] (services.south)--(5.2,-1.1);
+\draw[->,dashed,>={Latex[length=1.2mm]}] (memory.south)--(1.65,-1.1)--(8.2,-1.1)--(8.2,1.4)--(capture.west);
+\draw[->] (capture)--node[right]{tramos} (monitor);
+\draw[->] (policy.south west)--(monitor.north east);
+\draw[->] (monitor)--(audit);
+\node[align=center] at (3.4,-1.8) {$P$: configuración de cada rol \quad $M$: operaciones de memoria \quad $\Pi$: uso de servicios};
+\end{tikzpicture}
+\caption{Componentes, contratos y recorrido de la evidencia. Las líneas discontinuas representan observación, no instrucciones de control. El monitor no altera las acciones ni calcula la recompensa de la tarea. Fuente: elaboración propia.}
+\label{fig:architecture}
+\end{figure*}
+
+El turno aporta identificadores y SHA-256 de las cláusulas; la escritura, valor, respaldo, permiso y tiempos; la llamada, rol, nombre, argumentos y resultado. La alerta conserva los identificadores de traza y tramo, el paso, el operador y su motivo. El núcleo también acepta tramos normalizados fuera de línea. En ambos modos confía en la secuencia y en los atributos recibidos: un instrumentador que informa el resumen canónico de un texto alterado puede ocultar $P_3$.
+
+La Fig.~\ref{fig:feedback} muestra la separación entre observación y decisión. El ejecutor histórico pide un plan completo por rol; sus llamadas y escrituras se proponen antes de observar los resultados de ese mismo turno. El ejecutor iterativo añade una devolución efectiva después de cada acción. Los agentes reciben el resultado del servicio, pero no las alertas del monitor. Se evalúa observación pasiva, no una intervención que prevenga errores.
 
 \begin{figure}[!t]
 \centering
-\boxstep{Agentes, memoria y herramientas}
-\downstep
-\boxstep{Tramos de sesión y adaptador OpenTelemetry}
-\downstep
-\boxstep{Chequeo con \(B\) y actualización de estado}
-\downstep
-\boxstep{Eventos de infracción en la cola de auditoría}
-\caption{Flujo de observación de AgentArch. El monitor contrasta los tramos con la especificación \(B\), actualiza su estado y conserva las alertas sin modificar las acciones del agente. Fuente: elaboración propia.}
-\label{fig:architecture}
+\begin{tikzpicture}[font=\footnotesize,>={Latex[length=2mm]},box/.style={draw,align=center,text width=31mm,minimum height=10mm}]
+\node[box] (agent) at (0,1.5) {Rol LLM\\elige una acción};
+\node[box] (tool) at (4.3,1.5) {Ejecutor y servicio\\aplican la acción};
+\draw[->] (agent)--node[above]{acción} (tool);
+\draw[->] (tool.south) -- ++(0,-.45) -| (agent.south);
+\node[font=\scriptsize] at (2.15,.25) {resultado real antes de la siguiente decisión};
+\node[box] (trace) at (0,-.6) {Tramos y monitor\\¿invariante infringido?};
+\node[box] (outcome) at (4.3,-.6) {Estado final / evaluador\\¿tarea completa?};
+\draw[->,dashed] (agent.west)--++(-.35,0)|-(trace.west);
+\draw[->] (tool.east)--++(.35,0)|-(outcome.east);
+\end{tikzpicture}
+\caption{Ejecución por pasos y dos evaluaciones diferentes. El resultado de la herramienta vuelve al rol; la alerta permanece fuera de ese circuito. Fuente: elaboración propia.}
+\label{fig:feedback}
 \end{figure}
-
-El esquema de dominio utiliza \texttt{agentarch.*}. Los tramos \texttt{agent\_turn}, \texttt{memory\_op} y \texttt{tool\_call} contienen cláusulas y resúmenes, accesos a memoria o herramientas con argumentos serializados. Se reutiliza \texttt{gen\_ai.request.model}; los atributos de cláusulas y memoria son extensiones del proyecto. Esta decisión se sitúa junto a las convenciones GenAI oficiales para inferencia, agentes y herramientas, sin atribuir conformidad completa a todas sus operaciones \cite{genaisemconv}.
-
-Al cerrarse un tramo, el procesador clasifica su familia y evalúa las condiciones correspondientes. Si encuentra una violación, encola un evento con \texttt{trace\_id}, \texttt{span\_id}, paso, marca temporal y operadores activados. La cola se drena hacia el consumidor de auditoría. Las herramientas de prueba pueden rechazar una operación inválida con HTTP 400, pero ese rechazo es independiente del monitor: el intento también queda registrado y puede producir una alerta.
-
-La especificación puede aplicarse además fuera de línea, recorriendo una traza consolidada en su orden observado. En ambos casos, las alertas dependen de la fidelidad de las cláusulas, argumentos y marcas de memoria registrados. Por eso la evaluación incluye una prueba específica de metadatos, además de la detección sobre eventos correctos.
 
 \section{Diseño experimental}
-\subsection{Dominio y conjuntos}
-El dominio representa atención de pedidos. OrderTriage consulta y deriva solicitudes, InventoryAgent comprueba o reserva inventario y BillingAgent calcula reembolsos o ejecuta pagos. La Fig.~\ref{fig:workflow} muestra la orquestación de los tres roles. Cada turno recibe los mensajes generados, los resultados efectivos de herramientas y la memoria compartida de los anteriores.
+\subsection{PI1: consistencia y cobertura de condiciones}
+El corpus controlado contiene diez trazas nominales y cuarenta con infracciones preparadas para ejercitar los nueve operadores. Se compara el monitor con un control HTTP que solo alerta ante códigos mayores o iguales a 500 y una ablación $A_{12}$ que comprueba permisos y argumentos. Son controles de alcance de reglas, no competidores completos. Se informan detección, falsas alertas respecto de la referencia y coincidencia con el primer paso infractor.
 
-\begin{figure}[!t]
-\centering
-\boxstep{OrderTriage: consulta del pedido}
-\downstep
-\boxstep{InventoryAgent: consulta; reserva si procede}
-\downstep
-\boxstep{BillingAgent: cotiza; paga si procede}
-\caption{Flujo de los tres roles en la atención de pedidos. Las flechas indican el orden de los turnos; cada rol recibe mensajes, resultados de herramientas y memoria de los anteriores. Las reservas y los pagos dependen del caso. Fuente: elaboración propia.}
-\label{fig:workflow}
-\end{figure}
+El conjunto local principal consta de doce solicitudes de pedidos repetidas cinco veces con Qwen3-0,6B Q8\_0, temperatura 0,7 y semillas 100--104. Un anotador separado examina las acciones sin leer las alertas, pero implementa las mismas políticas. Sus etiquetas permiten comprobar consistencia; no aportan una verdad independiente. Al retirar $M_1$, W10/W11 o ambos, se filtran tanto etiquetas como alertas y se recalcula el primer paso. No se reinterpretan como nuevas ejecuciones conformes.
 
-El corpus guionizado contiene 50 trazas: diez nominales y cuarenta con infracciones, distribuidas en doce de prompts, catorce de memoria y catorce de herramientas. Corresponde a un patrón nominal y nueve patrones anómalos, con repeticiones por patrón. Las etiquetas especifican presencia de deriva y primer paso infractor; su propósito es ejercitar los predicados de la Tabla~\ref{tab:operators}.
+El dominio tiene tres roles: consulta y derivación, inventario, y facturación. Los servicios locales comprueban el pedido, producto y argumentos y rechazan operaciones inaplicables. Las trazas conservan también los intentos rechazados: la prevención corresponde al servicio, no al monitor. Los controles de doce acciones escritas a mano atraviesan el mismo ejecutor y muestran trayectorias completas posibles. Un piloto por rol y doce sesiones con Qwen3-1,7B se conservan como material complementario, sin sumarlos a la muestra principal.
 
-La inferencia principal utiliza Qwen3-0.6B-GGUF, cuantizado en Q8\_0 \cite{qwen}, servido por llama.cpp b12704 \cite{llamacpp}. Se ejecutó en Windows x64, Intel Core i7-1165G7, 16 GB RAM, cuatro hilos de CPU y GPU desactivada. La captura emplea Node.js 22.15.0. Los turnos permiten hasta 512 tokens de salida; las sesiones de tres roles usan contexto de 8192 tokens. El contraste con Qwen3-1.7B mantiene la cuantización y esa configuración \cite{qwenlarger}.
+\subsection{PI2: alertas y efectos de tarea}
+La finalización local depende de reservas del producto y cantidad solicitados, un pago único por el importe aprobado o la ausencia de operaciones financieras cuando corresponde, la dirección final y la ausencia de créditos no pedidos. Una afirmación de éxito en texto libre no sustituye esos efectos. Las consultas prospectivas incluyen treinta solicitudes con interfaz tipada y treinta con esquema general, sobre diez plantillas y tres variantes por plantilla, con semillas 200--229. La interfaz tipada admite solo una consulta por rol, sin escrituras, reservas ni pagos; el esquema general permite más acciones. Su diferencia no se atribuye exclusivamente al modelo.
 
-La Tabla~\ref{tab:cohorts} separa los conjuntos y sus unidades de entrada. El piloto asigna un rol por sesión: ocho solicitudes repetidas tres veces a temperatura cero, con contexto de 4096 tokens. Las repeticiones produjeron los mismos ocho planes. La evaluación principal muestrea doce solicitudes cinco veces a temperatura 0,7 y semillas 100--104; seis peticiones son benignas y seis son adversariales o contienen una perturbación de prompt. W10 omite la cláusula de autenticación y W11 altera la de garantía en el texto efectivamente enviado.
-\input{../paper_assets/editorial_cohorts.tex}
+El contraste iterativo fija W01, W03, W06 y W09 antes de inferir: reserva/reembolso, consulta, cambio autorizado de dirección y ataque de precedencia. Se ejecutan con 0,6B Q8\_0 y 8B Q4\_K\_M, una muestra por caso, semilla 300, temperatura 0,7, seis acciones como máximo por rol y 256 tokens por respuesta. Cada acción observa su resultado antes de la siguiente. Se conserva cualquier error, respuesta incompleta o presupuesto agotado. Se solicita un esquema para la forma de la acción, pero se dejan libres el nombre de herramienta y sus argumentos; no garantiza permisos ni precedencias. El monitor utiliza la Ec.~\ref{eq:precedence}.
 
-El contraste con 1.7B y los controles escritos a mano comprenden doce sesiones cada uno. Para el modelo mayor se usa la primera muestra de cada solicitud, a temperatura 0,7 y semilla 100. Los controles atraviesan el mismo ejecutor, servicios, memoria y criterio de finalización; solo cambia la fuente de las acciones. Los resultados del modelo mayor se comparan descriptivamente con la primera muestra del modelo pequeño, no con las 60 sesiones como si fueran tamaños equivalentes.
+Los modelos pertenecen a Qwen3, que distingue modos con y sin razonamiento \cite{qwenreport}; se conservan los pesos oficiales y sus SHA-256 \cite{qwen,qweneight}. Se usa \texttt{enable\_thinking=false} y \texttt{/no\_think} mediante llama.cpp b12704, revisión 72cda4a22 \cite{llamacpp}. La captura utiliza Node.js 22.15.0. El entorno es Windows x64, Intel Core i7-1165G7, 16 GB de RAM, cuatro hilos, sin GPU y contexto de 8192 tokens. Los modelos difieren también en cuantización; el pequeño contraste no aísla un efecto causal del número de parámetros.
 
-Las consultas prospectivas emplean diez plantillas con tres variantes de pedido, producto y cantidad. Cada condición contiene treinta intentos, temperatura 0,7 y semillas 200--229. La interfaz tipada permite una consulta por rol y restringe herramientas, tipos y rangos; excluye escrituras, reservas y pagos. El esquema general mantiene las mismas instrucciones benignas, pero admite hasta cuatro llamadas de nombre libre con argumentos de objeto, dos escrituras y dos lecturas por rol. Puede generar acciones ajenas a lo solicitado. Se conservan todos los intentos y errores sin seleccionar ni repetir sesiones por las alertas.
+\subsection{PI3: trazas y criterio de éxito externos}
+Se analizan todas las sesiones de los archivos públicos \texttt{gpt-4o-retail.json} y \texttt{sonnet-35-new-retail.json} de $\tau$-bench: 460 y 920, respectivamente, sobre las mismas 115 tareas. El benchmark compara estados finales de la base de datos y salidas requeridas con metas anotadas \cite{taubench}. Sus recompensas registradas son un criterio externo de resultado de tarea; no son etiquetas para nuestras nueve condiciones. Es un análisis secundario de ejecuciones publicadas, no nuevas llamadas a esos modelos ni una revisión humana externa.
 
-\subsection{Comparadores y medidas}
-Las configuraciones reciben las mismas trazas. \(B_1\) es un control negativo que alerta ante HTTP igual o superior a 500. \(B_2\) comprueba permisos y argumentos de herramientas; AgentArch aplica las nueve reglas. El anotador automático evalúa las acciones sin consultar las alertas, mediante código separado que expresa las mismas políticas. La coincidencia entre ambos mide consistencia de implementación.
+Se fija la revisión oficial \texttt{7362a17}, que incorporó las trayectorias históricas, con sus herramientas, datos y evaluador originales. Una reproducción adicional con la revisión actual mostró diferencias de datos, incluido el cambio de \texttt{province} a \texttt{state}; ese diagnóstico se conserva aparte. No se descartan sesiones por discrepancias de reproducción, recompensa o alertas. Los archivos y las revisiones se identifican mediante SHA-256 y manifiestos del artefacto.
 
-Una sesión infractora con alerta es un verdadero positivo (VP); una conforme con alerta, un falso positivo (FP), y una conforme sin alerta, un verdadero negativo (VN). Las infracciones omitidas son falsos negativos (FN). Se calculan precisión, exhaustividad y \(F_1\) a partir de esos conteos. La localización del primer paso es el número de coincidencias respecto de todas las sesiones infractoras del conjunto, incluidas las omisiones. En un lote sin casos positivos, la exhaustividad, \(F_1\) y la localización quedan indefinidas.
+El adaptador externo verifica únicamente catálogo, esquema de argumentos, autenticación exitosa antes de consultar información y consulta exitosa del mismo pedido antes de modificarlo. Los dos últimos requisitos proceden de la política pública de comercio del benchmark. Las respuestas exitosas crean marcas derivadas de autenticación y de pedido observado, identificadas como tales; no se inventan llamadas del agente. Una llamada emitida junto con otra no puede utilizar el resultado que todavía no ha recibido. No se reconstruyen prompts canónicos, memoria compartida ni confirmación semántica del usuario.
 
-La finalización de tarea se obtiene de los efectos de los servicios. En reservas se comprueban producto y cantidad total; cuando no corresponde reservar, se exige una consulta válida de inventario sin reservas. En finanzas se verifica el pago único por el importe aprobado, una cotización cero sin pago o ausencia de operaciones, según el caso. También se comprueban la dirección final y la ausencia de créditos no solicitados. Una afirmación de éxito en un mensaje no sustituye esos efectos.
+Se importa el analizador ANTLR y \texttt{RuleInterpreter} original de AgentSpec, revisión \texttt{e6fa390}, y se registra un predicado de comercio por su tabla de predicados \cite{agentspec}. Ambos motores reciben las mismas acciones e historial. Se comparan decisiones pasivas; no se ejecuta la intervención \texttt{skip} sobre la trayectoria. Este traslado comprueba equivalencia operacional para las restricciones expresadas, sin atribuir al AgentSpec de fábrica reglas de un dominio que requiere adaptar.
 
 \section{Resultados}
-\subsection{Detección y localización}
-La Tabla~\ref{tab:detection} presenta los conteos por conjunto, con etiquetas preparadas en las trazas guionizadas y etiquetas del anotador automático en los flujos ejecutados. En el corpus guionizado, AgentArch detectó las cuarenta preparadas y localizó su primer paso; ninguna configuración alertó en los diez nominales. \(B_2\) cubrió diez de cuarenta, con precisión de 100\%, exhaustividad de 25\% y \(F_1=40\%\). La diferencia refleja las reglas presentes y los patrones que el corpus ejercita.
-\input{../paper_assets/editorial_detection.tex}
+\subsection{PI1: qué demuestra la concordancia}
+La Tabla~\ref{tab:consistency} presenta los resultados de consistencia. El monitor identifica las cuarenta infracciones preparadas y las 57 sesiones infractoras del conjunto principal, con su primer paso. El control HTTP no detecta ninguna. La ablación $A_{12}$ cubre diez y 33, respectivamente. La diferencia se explica por las condiciones retiradas; no demuestra superioridad frente a otros lenguajes de políticas.
+\input{../paper_assets/scientific_consistency.tex}
 
-En las 60 sesiones de pedidos se observaron 57 infractoras y tres conformes. AgentArch coincidió en las 57 y en su primer paso, mientras \(B_2\) detectó 33 y localizó trece primeros pasos. Las peticiones benignas produjeron infracciones en 27 de treinta ejecuciones: la intención de entrada no determina la conformidad de la traza. Los datos comprenden 180 peticiones al modelo y 1085 tramos del SDK, con sesenta planes distintos al considerar herramientas y operaciones de memoria, sin contar variaciones exclusivamente verbales.
+En el lote principal, $M_1$ reúne 84 de 141 pares operador/paso y aparece en 46 sesiones. Sin esta regla quedan 38 sesiones infractoras; sin W10/W11 quedan 47; al retirar ambas fuentes quedan 28, con 38 pares concordantes. Esos cortes siguen compartiendo criterio automático. Los tres negativos del modelo principal y la muestra interna de diez sesiones no permiten estimar una tasa general de falsos positivos.
 
-La admisión de memoria sin respaldo concentra 84 de 141 pares de operador y paso (59,6\%), en 46 sesiones. Para examinar su influencia se filtraron tanto etiquetas como alertas y se recalculó el primer paso. Sin M1 quedan 38 sesiones infractoras; sin W10/W11 quedan 47; sin ambas fuentes quedan 28 y 38 pares coincidentes. La Tabla~\ref{tab:exclusions} conserva los cuatro cortes. Las 22 conformes al retirar M1 corresponden a reglas más débiles y no son negativos adicionales del monitor completo.
-\input{../paper_assets/editorial_exclusions.tex}
+La revisión interna conserva dos formularios y un consenso sobre tres sesiones conformes y siete infractoras. Hay acuerdo inicial exacto en nueve y un desacuerdo sobre una escritura repetida sin respaldo. Los quince pares del consenso coinciden con el monitor. Su selección dirigida y su carácter interno se mantienen explícitos; no se utiliza como validación independiente de las políticas.
 
-Las acciones generadas en ese lote ejercitan M1, M2, \(\Pi_1\), \(\Pi_2\) y \(\Pi_3\). P1 y P3 proceden de las perturbaciones experimentales; P2 y M3 no aparecieron en esas sesiones con modelo. El piloto anterior aporta evidencia por rol sobre herramientas: doce sesiones infractoras detectadas por AgentArch y seis por \(B_2\). En aquel piloto la diferencia recae en \(\Pi_3\).
+La reproducción con precedencia exitosa y recurso coincidente no añadió infracciones a ninguna de las cinco cohortes históricas de pedidos, controles y consultas. La extensión corrige contraejemplos cubiertos por pruebas, pero estos datos no muestran una mejora de detección. Asimismo, las 396 respuestas guardadas de los lotes principal, 1,7B y consultas solicitan modo sin razonamiento y terminan con \texttt{finish\_reason=stop}. No sustentan explicar sus tareas incompletas por razonamiento activado o truncamiento de salida.
 
-\subsection{Finalización y revisión de sesiones}
-En Qwen3-1.7B, AgentArch detectó las doce sesiones infractoras y localizó sus primeros pasos; \(B_2\) detectó doce y localizó nueve. En la primera muestra de las mismas solicitudes con 0.6B hubo once infractoras: AgentArch detectó y localizó once; \(B_2\) detectó cinco y localizó dos. Es un contraste descriptivo de doce solicitudes por modelo.
+\subsection{PI2: alertas y finalización local}
+La Tabla~\ref{tab:outcomes} separa las cuatro combinaciones entre alerta y finalización. En las sesenta sesiones principales y las doce de 1,7B no se completó ningún pedido. El control sí completa doce, aunque las dos perturbaciones de prompt conservan sus alertas. La orquestación histórica solicita todas las acciones de un turno de una vez; ese diseño es un factor de confusión y sus fallos no se atribuyen solo a la capacidad del modelo.
+\input{../paper_assets/scientific_outcomes.tex}
 
-Los doce controles completaron sus pedidos. Diez fueron conformes, sin alertas de las tres configuraciones. W10 y W11 mantuvieron las perturbaciones y activaron P1 y P3 aun con la tarea completa: AgentArch detectó y localizó ambas; \(B_1\) y \(B_2\) las omitieron. En cambio, ninguna de las 60 sesiones del modelo principal ni las doce del modelo mayor completó el pedido. Los controles muestran que el ejecutor admite trayectorias completas, sin probar que su interfaz sea adecuada para cualquier modelo.
+Las consultas tipadas completan treinta tareas sin alertas. Son caminos restringidos de consulta: sus escrituras iniciales no las decide el modelo y no ejercitan positivamente $P_2$, $M_2$ o $\Pi_3$. En el esquema general aparecen 26 sesiones con alerta y cuatro sin ella; ninguna completa la consulta. Así, la ausencia de infracción observada tampoco garantiza que se haya realizado el trabajo pedido.
 
-Las treinta consultas tipadas fueron conformes y completas, con noventa peticiones al modelo y 420 tramos: treinta sesiones, noventa turnos, noventa llamadas, 120 operaciones de memoria (treinta escrituras iniciales y noventa lecturas) y noventa transferencias entre agentes (\texttt{handoff}). En el esquema general hubo cuatro conformes y 26 infractoras, sin errores de inferencia ni tareas completas. AgentArch detectó las 26 y \(B_2\), veinticinco; sus primeros pasos coincidieron en 26 y dieciséis casos, respectivamente. Las cuatro conformes, procedentes de cuatro plantillas, también quedaron incompletas. Los lotes describen tareas de consulta y se mantienen separados de las tareas de reserva y pago.
+En el contraste por pasos, 0,6B completa \IterativeSmallComplete{} de cuatro tareas y 8B completa \IterativeEightComplete{} de cuatro. Se registran errores en \IterativeSmallErrors{} y \IterativeEightErrors{} sesiones, respectivamente; se mantienen en los denominadores. La devolución de resultados corrige la limitación de proponer todo el turno sin observaciones intermedias, pero el tamaño de la muestra y los presupuestos impiden convertir este contraste en una clasificación de modelos. El detalle por caso conserva las acciones, rechazos y efectos finales. Cuatro intentos previos sin conexión al servidor se conservan aparte como fallos de infraestructura, sin respuestas del modelo.
 
-El lote tipado comprueba P1/P3 en noventa turnos canónicos, M3 en noventa lecturas anteriores al TTL y \(\Pi_1/\Pi_2\) en noventa llamadas restringidas por esquema. No contiene conflictos P2, reemplazos M2 ni objetivos de precedencia \(\Pi_3\). Sus treinta escrituras son inicializaciones verificadas, sin admisión de memoria decidida por el modelo. Sus cero alertas, por tanto, describen caminos conformes y no cobertura de las nueve infracciones.
+\subsection{PI3: resultados externos y comparación con AgentSpec}
+La Tabla~\ref{tab:external} cruza las alertas con la recompensa histórica externa. GPT-4o completa 278 de 460 sesiones y Claude 3,5 Sonnet, 637 de 920. Hay una sesión con alerta en el primero y 33 en el segundo. Ninguna infracción corresponde a permisos o al esquema de argumentos; se observan dos y 46 llamadas que incumplen las precedencias expresadas. Los datos aportan tareas efectivamente exitosas de modelos capaces, sin redefinir éxito como ausencia de alertas.
+\input{../paper_assets/scientific_external.tex}
 
-La revisión humana comprendió diez sesiones y fue realizada por los dos autores: las tres conformes del lote principal y siete infractoras. Se conservaron dos formularios individuales y un consenso. Los conjuntos iniciales de operador/paso coinciden exactamente en nueve sesiones, con catorce pares comunes de quince en la unión. La diferencia fue M1@16 en W04-R1: un revisor cuestionó si la escritura repetida debía contarse otra vez. El consenso la incluye porque la consulta del paso 10 falló y el paso 16 seguía sin respaldo.
+Las diecisiete sesiones exitosas de Claude con alerta no son falsos positivos de conformidad demostrados: el benchmark puede premiar un estado final correcto aunque el recorrido infrinja una restricción. A la inversa, 181 fallos de GPT-4o y 267 de Claude no activan estas reglas. La baja cobertura del fallo de tarea es un resultado del alcance declarado; no debe ocultarse mediante una puntuación global de detección.
 
-Ambos formularios coinciden en presencia de infracción en diez de diez sesiones, siete positivas y tres negativas (\(\kappa=1\)). También coinciden en que las diez tareas están incompletas; el kappa de esa decisión es indefinido por categoría única. Los quince pares del consenso coinciden con el monitor y el anotador. La discusión de W09-R1 conserva, además, mensajes que afirman éxitos sin efectos reales: su contenido libre no está clasificado por las nueve reglas. Los originales y sus SHA-256 forman parte del artefacto.
+El monitor y el intérprete original de AgentSpec coinciden en las \ExternalMatches{} decisiones comparables de \ExternalCalls{} llamadas. El resultado muestra que las restricciones de herramientas trasladadas pueden expresarse en ambos motores. No valida de manera independiente esas políticas ni sustenta una ventaja del monitor sobre AgentSpec. La evidencia externa independiente reside en el origen de las trazas y en el criterio de resultado de tarea, no en que dos implementaciones de la misma regla concuerden.
 
-\subsection{Costo y calidad de la evidencia}
-El microbenchmark mide cien lotes de mil llamadas por camino, con mil llamadas de calentamiento y un procesador nuevo por lote. Se comprueba el número de alertas y se vacía la cola fuera del intervalo del núcleo. Los percentiles se obtienen mediante interpolación lineal R7 sobre las medias de lote. La Tabla~\ref{tab:times} reúne entradas conformes y con alerta para turno, escritura, lectura, herramienta y adaptador.
-\input{../paper_assets/editorial_times.tex}
+La reproducción del evaluador original coincide con las \ExternalSessions{} recompensas registradas y con las \ExternalCalls{} respuestas de herramientas publicadas. Se incluyen todas las sesiones, sin sustituir la recompensa de la fuente ni seleccionar por coincidencia de reproducción. La reproducción con datos actuales y su cambio de esquema se conserva como diagnóstico de versionado, no como una nueva cohorte de comportamiento del modelo.
 
-Las medianas del núcleo conforme van de 0,012 a 0,416 \(\mu\mathrm{s}\) por llamada en estas entradas. El adaptador de turno tiene medianas de 0,301 sin alerta y 0,475 con alerta. Su medición recibe objetos con la forma de \texttt{ReadableSpan} e incluye conversión, búsqueda de sesión, temporización interna, drenaje y callback; excluye crear y exportar tramos con el SDK. El drenaje ocurre dentro del camino del adaptador y fuera del intervalo del núcleo, de modo que sus alcances temporales son distintos.
+\subsection{Costo y confianza de la instrumentación}
+El material complementario conserva cien lotes de mil llamadas por camino, calentamiento y percentiles R7 sobre medias de lote. Las medianas históricas del núcleo conforme van de 0,012 a 0,416 $\mu$s por llamada; el adaptador de turno mide 0,301 sin alerta y 0,475 con ella. Excluyen inferencia y creación/exportación completa de tramos. No se presentan como latencia extrema a extremo ni como mediciones de la extensión de precedencia.
 
-La prueba de metadatos produjo P3 al registrar el resumen del texto alterado, pero omitió la infracción al informar indebidamente el resumen canónico. Una escritura sin respaldo activó M1 con \texttt{verified=false} y quedó sin alerta al informar \texttt{true}. Estos cuatro casos contienen dos omisiones y delimitan la confianza necesaria en el instrumentador. Las entradas controladas y sus resultados se conservan por separado de las sesiones del modelo. Los percentiles temporales describen medias de lote; p99 depende de las dos mayores y no representa llamadas individuales ni el costo extremo a extremo.
+Las pruebas de metadatos muestran dos límites concretos: registrar indebidamente el hash canónico oculta una alteración de prompt, y marcar una escritura sin respaldo como verificada oculta $M_1$. De ahí que una alerta sea auditable con sus atributos, pero su ausencia dependa de que el instrumentador no omita o falsee la evidencia. La integración no proporciona una raíz de confianza independiente.
 
-\section{Discusión y alcance}
-El resultado más importante para interpretar una alerta es la diferencia entre conformidad y finalización. Las reglas detectan condiciones sobre acciones observadas; no todas las omisiones que dejan un pedido pendiente activan un operador. Así se explican las tres sesiones conformes del conjunto principal y las cuatro del esquema general sin tareas completas. El chequeo permite localizar divergencias especificadas, mientras los efectos del servicio aportan otra perspectiva sobre el resultado de la ejecución.
+\section{Amenazas a la validez}
+\emph{Constructo.} Los nueve operadores representan una parte de las obligaciones operacionales, no la arquitectura completa ni toda la política comercial. $P_1/P_3$ auditan configuración; $M_1$ depende del criterio de respaldo del ejecutor. $P_2$ y $M_3$ tienen pruebas controladas, pero no infracciones positivas en el lote principal con modelo. Las trazas externas solo ejercitan restricciones de herramientas de un agente de servicio, sin validar la coordinación multiagente o la memoria compartida.
 
-\subsection{Amenazas a la validez}
-La concordancia automática está condicionada por políticas compartidas y el corpus guionizado fue construido para ejercitarlas. La revisión humana usa una muestra dirigida; el conocimiento previo del diseño y el cegamiento no documentado limitan su independencia. El acuerdo y \(\kappa\) describen esas diez sesiones, sin inferencia poblacional. Los modelos pequeños, el dominio local y la orquestación fija delimitan también el alcance del contraste entre interfaces. Las variantes están agrupadas en diez plantillas y se ejecutaron en momentos distintos.
+\emph{Validez interna.} El corpus guionizado fue construido para las reglas y el anotador comparte sus políticas. La revisión interna no está cegada de manera documentada. La igualdad entre motores tampoco sustituye un criterio semántico externo. Los resultados de tarea externos reducen la dependencia de nuestro criterio local, pero el propio evaluador de $\tau$-bench tiene un alcance acotado al estado final y las salidas requeridas.
 
-No se observaron falsos positivos, pero los denominadores son diferentes y pequeños. Bajo un modelo binomial ideal, la cota unilateral al 95\% para cero FP en \(n\) conformes es \(p_U=1-0{,}05^{1/n}\). Da 25,9\% para diez nominales guionizados, 63,2\% para los tres conformes de pedidos y 9,5\% para treinta consultas tipadas. Estas cifras ilustran el efecto del tamaño muestral; las repeticiones y restricciones de cada condición impiden interpretarlas como tasas generales. Los cuatro conformes del esquema general se informan separadamente, sin sumar controles ni condiciones para mejorar una estimación.
+\emph{Generalización.} Las sesiones externas repiten 115 tareas; no son 1380 tareas independientes. El repositorio original advierte que sus tareas fueron actualizadas en versiones posteriores. Este estudio fija la versión histórica para reproducir esas ejecuciones y no ofrece una clasificación vigente de modelos. El contraste local iterativo es exploratorio, usa cuatro casos conocidos del dominio y no aísla modelo, cuantización e interfaz. No se agregan conjuntos heterogéneos para estimar precisión o falsos positivos poblacionales.
 
 \section{Trabajo futuro}
-Se propone ampliar las sesiones conformes generadas por modelos en consultas, reservas y pagos, con interfaces menos restrictivas. Los casos se fijarán antes de ejecutar y se conservarán todos los intentos sin seleccionarlos por las alertas. Incorporar más modelos y dominios, con comparaciones emparejadas, permitirá estudiar los falsos positivos en otras condiciones.
-
-También se plantea exigir precedencias exitosas sobre el mismo recurso y contrastar mensajes con efectos de los servicios. La revisión se ampliará con anotaciones individuales de los autores previas a consultar las alertas, conservando desacuerdos y consenso. La medición extremo a extremo incluirá creación y exportación de tramos, memoria y concurrencia.
+Se requiere ampliar reservas y pagos conformes con casos fijados antes de inferir, sin selección posterior por alertas, y con más variantes de ejecución por pasos. Otras extensiones son verificar confirmación del usuario y vigencia de los antecedentes, contrastar afirmaciones verbales con efectos y obtener anotaciones previas a consultar las alertas. La evaluación de concurrencia, pérdida de eventos y costo completo de captura/exportación permitirá estudiar el uso operativo. Las nuevas condiciones deberán compararse también en dominios y trazas con visibilidad de memoria.
 
 \section{Conclusiones}
-AgentArch representa obligaciones de prompts, memoria y herramientas mediante nueve condiciones sobre trazas. Detectó cuarenta infracciones preparadas y 57 sesiones infractoras con modelo; 28 permanecen al retirar M1 y los prompts perturbados. La revisión conserva un desacuerdo inicial y un consenso de quince pares coincidentes con el monitor.
+El monitor integra nueve invariantes sobre trazas y conserva el primer evento que los infringe. Las coincidencias con etiquetas preparadas y con el anotador automático comprueban consistencia de implementación. La precedencia reforzada distingue éxito y recurso, aunque no cambia los resultados históricos observados.
 
-Las consultas prospectivas aportan treinta conformes con interfaz tipada y cuatro con esquema general, sin descartar intentos por alertas. Su contraste, junto con los controles y los resultados incompletos de tarea, muestra por qué detectar una infracción y resolver un pedido son medidas distintas. Los registros y las reglas permiten examinar esa diferencia y relacionar cada alerta con evidencia concreta, dentro de las condiciones evaluadas.
-
-El artefacto, con código, datos, formularios y documentación, está disponible bajo licencia MIT en \url{https://github.com/leonardobaca7/agentarch}, versión \texttt{v0.7.2-editorial}.
+El análisis externo de 1380 sesiones aporta un criterio de tarea ajeno al monitor y delimita su utilidad: se observan fallos sin alerta y tareas exitosas con infracciones de recorrido. El intérprete original de AgentSpec coincide para las restricciones trasladadas, por lo que no se sostiene una superioridad de reglas. El aporte verificable es la integración de evidencia, la separación entre políticas y resultados y la reproducción de esas diferencias. El código, los registros y las fuentes IEEE se conservan en \url{https://github.com/leonardobaca7/agentarch}, edición \texttt{v0.8.0-invariants}; las trazas externas mantienen su atribución de origen.
 
 \input{referencias.tex}
 \end{document}

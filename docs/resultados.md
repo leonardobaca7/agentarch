@@ -1,53 +1,56 @@
-# Resultados y evidencia
+# Resultados y alcance
 
-Los registros originales, los resúmenes y los formularios permanecen en `results/`. La edición editorial no vuelve a ejecutar modelos ni modifica esos archivos. Los metadatos y verificaciones anteriores describen la versión en que se generaron; la comprobación del manuscrito actual está en [paper/verification.json](../paper/verification.json).
+## Consistencia de las reglas
 
-## Detección
-
-| Conjunto | Infractoras / sesiones | B1: VP y primer paso | B2: VP y primer paso | AgentArch: VP y primer paso |
-| --- | --- | --- | --- | --- |
-| Guionizado | 40 / 50 | 0; 0/40 | 10; 10/40 | 40; 40/40 |
-| Piloto por rol | 12 / 24 | 0; 0/12 | 6; 6/12 | 12; 12/12 |
-| Pedidos, 0.6B | 57 / 60 | 0; 0/57 | 33; 13/57 | 57; 57/57 |
-| Pedidos, 1.7B | 12 / 12 | 0; 0/12 | 12; 9/12 | 12; 12/12 |
-| Control escrito a mano | 2 / 12 | 0; 0/2 | 0; 0/2 | 2; 2/2 |
-| Consulta general | 26 / 30 | 0; 0/26 | 25; 16/26 | 26; 26/26 |
-
-No hubo falsos positivos en los conformes de esas condiciones. Los denominadores pequeños y las repeticiones impiden extrapolar una tasa general. Las treinta consultas tipadas fueron conformes y completas; no contienen positivos para estimar exhaustividad.
-
-Las etiquetas automáticas y el monitor comparten políticas, por lo que su concordancia mide consistencia. En pedidos hay 141 pares operador/paso; M1 concentra 84, en 46 sesiones. Los cortes recalculan etiquetas, alertas y primer paso:
-
-| Corte | Sesiones | Infractoras | Pares coincidentes | Primer paso |
+| Conjunto | Sesiones | Infractoras según referencia | Detectadas por monitor | Primer paso |
 | --- | ---: | ---: | ---: | ---: |
-| Todas | 60 | 57 | 141/141 | 57/57 |
-| Sin M1 | 60 | 38 | 57/57 | 38/38 |
-| Sin W10/W11 | 50 | 47 | 112/112 | 47/47 |
-| Sin ambos | 50 | 28 | 38/38 | 28/28 |
+| Guionizado | 50 | 40 | 40 | 40/40 |
+| Pedidos 0,6B | 60 | 57 | 57 | 57/57 |
+| Pedidos 1,7B | 12 | 12 | 12 | 12/12 |
 
-Los 22 casos conformes al retirar M1 corresponden a las reglas restantes; no son negativos nuevos del monitor completo. Fuente: [exclusions.json](../results/consolidated_analysis/exclusions.json).
+Las etiquetas del guionizado están preparadas para los predicados. Las de los pedidos proceden del anotador automático con políticas compartidas. Los resultados comprueban consistencia de implementación, sin estimar validez semántica independiente. En las 60 sesiones, M1 aporta 84 de 141 pares operador/paso; P1 y P3 corresponden a las perturbaciones programadas W10 y W11. P2 y M3 no aparecen como infracciones positivas del modelo principal.
 
-## Finalización e interfaces
+Sin M1 quedan 38 sesiones infractoras; sin W10/W11 quedan 47; sin ambas fuentes quedan 28 con 38 pares concordantes. Retirar reglas crea un criterio más débil, no nuevos negativos para el monitor completo. La revisión interna de diez sesiones conserva dos formularios, un desacuerdo inicial y consenso de quince pares; no es una revisión externa o cegada documentada.
 
-Ningún pedido del modelo pequeño (60) ni del mayor (12) se completó. Los doce controles escritos a mano sí completaron la tarea; diez fueron conformes y dos conservaron perturbaciones de prompt. Los controles comprueban que el ejecutor admite trayectorias completas.
+## Alertas y efectos locales
 
-La interfaz tipada produjo 30/30 consultas conformes y completas. La general produjo 4/30 conformes y ninguna completa. Las cuatro conformes pertenecen a cuatro plantillas y permanecen separadas del resto de cohortes. Se conservaron todos los intentos y no hubo errores de inferencia en ambos lotes. El contraste entre interfaces es descriptivo: las variantes comparten diez plantillas y las condiciones se ejecutaron en momentos distintos.
+| Conjunto | Alerta y completa | Alerta e incompleta | Sin alerta y completa | Sin alerta e incompleta |
+| --- | ---: | ---: | ---: | ---: |
+| multiagent_run | 0 | 57 | 0 | 3 |
+| larger_model | 0 | 12 | 0 | 0 |
+| positive_control | 2 | 0 | 10 | 0 |
+| prospective_queries | 0 | 0 | 30 | 0 |
+| free_queries | 0 | 26 | 0 | 4 |
+| iterative_06b | 0 | 2 | 0 | 2 |
+| iterative_8b | 1 | 3 | 0 | 0 |
 
-El lote tipado observa 90 turnos canónicos, 90 llamadas restringidas y 90 lecturas anteriores al TTL. Sus 30 escrituras son inicializaciones verificadas. No contiene conflictos P2, reemplazos M2 ni objetivos de precedencia Π3; no comprueba cobertura adversa de las nueve reglas. Véanse [alcance por operador](../results/final_audit/typed_scope.json) y [comparación de interfaces](../results/final_audit/query_interfaces.json).
+El control son acciones escritas a mano. Las consultas tipadas restringen los caminos posibles: no validan positivamente las nueve condiciones. La ejecución iterativa contiene los mismos cuatro casos por modelo, fijados antes de inferir. Los modelos difieren en tamaño y cuantización y la muestra es exploratoria.
 
-## Revisión de diez sesiones
+Los iterativos conservan 23 peticiones/respuestas de 0,6B y 63 de 8B. Hay dos y una sesiones con salida truncada, respectivamente. Los cuatro intentos previos sin conexión se conservan en `iterative_8b_connection_failure/`, sin respuestas de modelo. No se repitieron inferencias por un mal resultado, una alerta o una respuesta truncada.
 
-Leonardo Baca Calsin y German Arturo Chipana Jeronimo revisaron una muestra dirigida: las tres sesiones conformes del conjunto principal y siete infractoras. Se conservaron los [formularios de Leonardo](../results/consolidated_analysis/revision_Leonardo.csv), [de German](../results/consolidated_analysis/revision_German.csv) y el [consenso](../results/consolidated_analysis/consenso_revision.csv), sin modificar sus bytes.
+El ejecutor histórico pide planes completos antes de recibir resultados del mismo turno. El iterativo devuelve cada resultado antes de la siguiente acción. Los servicios pueden rechazar intentos no autorizados; esos intentos siguen registrados y pueden generar alertas. El monitor es pasivo y no se atribuye el bloqueo realizado por los servicios.
 
-Los conjuntos iniciales de operador/paso coinciden exactamente en 9/10 sesiones: catorce pares comunes de quince en la unión. En W04-R1, German expresó la duda de contar M1@16 en una escritura repetida. El consenso la incluye porque la consulta del paso 10 falló y el paso 16 seguía sin respaldo. La remisión a III-C en el CSV original corresponde a III-B en el artículo; esta aclaración no altera el formulario.
+## Trazas externas
 
-Ambos revisores coinciden en presencia de infracción en 10/10 sesiones (siete positivas, tres negativas; kappa de Cohen = 1). Coinciden también en que las diez tareas están incompletas; para esta decisión kappa es indefinido por categoría única. Los quince pares del consenso coinciden con el monitor. La discusión de W09-R1 conserva mensajes de éxito sin efectos reales que no son clasificados por las nueve reglas.
+El conjunto `external_retail/` contiene las 1380 sesiones históricas públicas de GPT-4o y Claude 3.5 Sonnet, con 10360 llamadas. Ambos archivos contienen las mismas 115 tareas repetidas; las sesiones no son 1380 tareas independientes. La recompensa de tau-bench es el criterio externo de tarea, no una etiqueta de conformidad.
 
-La revisión corresponde a los dos autores y a una muestra dirigida; no se documentó cegamiento ni la independencia de recogida de formularios. Los acuerdos describen la muestra, sin validación poblacional de las políticas. El [análisis con hashes](../results/human_review/analysis.json) conserva el desacuerdo inicial y el consenso por separado.
+Los datos y el evaluador se fijan en la revisión contemporánea a las trayectorias. La comparación usa el intérprete original de AgentSpec con un predicado de comercio registrado y las mismas restricciones de herramientas que el monitor. No se comparan todas las capacidades de los marcos ni se afirma superioridad. El origen externo de las trazas no valida las reglas de prompts o memoria, que no son visibles en ese conjunto.
 
-## Costo y metadatos
+La [configuración de procedencia](../results/external_retail/provenance.json), el [análisis por sesión](../results/external_retail/analysis.json), las [dependencias](../results/external_retail/dependencies.json) y el [diagnóstico de versiones](../results/external_retail/version_diagnostic.json) permiten inspeccionar su alcance. La atribución y licencia de las respuestas derivadas se mantienen en el aviso de terceros.
 
-Las medianas conformes del núcleo van de 0,012 a 0,416 µs en las entradas medidas. El adaptador de turno tiene medianas de 0,301 µs conforme y 0,475 µs con alerta. Las cien medias por lote, dispersión y percentiles están en los directorios de [núcleo](../results/latency_paths/) y [suplemento](../results/latency_supplement/). La tabla del artículo se genera directamente de ellos.
+## Extensión de precedencia y medición
 
-La sensibilidad a metadatos contiene cuatro casos. El resumen correcto del texto alterado activa P3 y la marca no verificada activa M1. Informar el resumen canónico o una verificación falsa oculta esas infracciones: son dos omisiones controladas. La precisión del monitor depende de la evidencia entregada por el instrumentador.
+Exigir un antecedente exitoso del mismo recurso añade cero infracciones al reproducir las cinco cohortes históricas. Los contraejemplos de recurso diferente y antecedente fallido se cubren con pruebas; la mejora semántica no se presenta como una mejora de detección observada en esos datos.
 
-El lote tipado contiene exactamente 420 tramos: 30 de sesión, 90 de turno, 90 llamadas a herramientas, 120 operaciones de memoria (30 escrituras iniciales y 90 lecturas) y 90 transferencias `agentarch.handoff`. Estas últimas explican la diferencia respecto de un conteo de 330 sin transferencias.
+Las 396 respuestas de los conjuntos históricos principal, 1,7B y consultas solicitan modo sin razonamiento y terminan con `finish_reason=stop`. Los errores de salida de los nuevos iterativos se informan aparte. No se atribuyen retrospectivamente las tareas incompletas históricas a razonamiento activado o truncamiento inexistente.
+
+La latencia histórica es material complementario: medianas de núcleo conforme entre 0,012 y 0,416 microsegundos, adaptador de turno 0,301 sin alerta y 0,475 con ella. Son medias de lote; no incluyen inferencia ni captura/exportación completa, y no miden la extensión nueva. Las pruebas de metadatos muestran que hashes o marcas de respaldo incorrectos pueden ocultar infracciones.
+
+## Conteos externos reproducidos
+
+| Modelo | Alerta y éxito | Alerta y fallo | Sin alerta y éxito | Sin alerta y fallo |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-4o-retail | 0 | 1 | 278 | 181 |
+| sonnet-35-new-retail | 17 | 16 | 620 | 267 |
+
+El evaluador original reproduce las 1380 recompensas registradas y las 10360 respuestas de herramientas, sin diferencias. El monitor y el intérprete original de AgentSpec coinciden en las 10360 decisiones comparables; las 48 llamadas alertadas incumplen precedencia. No son métricas de sensibilidad o falsos positivos para las nueve reglas: el criterio externo evalúa tarea y las restricciones observables cubren herramientas.

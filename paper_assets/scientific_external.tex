@@ -1,0 +1,14 @@
+\begin{table}[!t]
+\caption{Alertas y éxito registrado por el evaluador externo de $\tau$-bench}
+\label{tab:external}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr}
+\hline
+Modelo & Alerta/éxito & Alerta/fallo & Sin/éxito & Sin/fallo\\
+\hline
+GPT-4o & 0 & 1 & 278 & 181\\
+Claude 3.5 Sonnet & 17 & 16 & 620 & 267\\
+\hline\end{tabular*}
+\par\smallskip\raggedright\scriptsize Éxito significa recompensa 1 en la fuente histórica. Las columnas no son VP, FP, VN y FN de conformidad. Ambos modelos cubren las mismas 115 tareas, con cuatro y ocho repeticiones.
+\end{table}
