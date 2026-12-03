@@ -1,7 +1,7 @@
 {
-  "version": "v0.10.1-sevenpages",
+  "version": "v0.10.2-clarity",
   "date": "2026-12-02",
-  "scope": "Editorial shortening to seven IEEE pages including all 22 references; experimental evidence unchanged.",
+  "scope": "Plain-language editorial revision throughout manuscript; implementation and all experimental evidence unchanged.",
   "format": "IEEEtran conference, two columns, standard 10pt",
   "pages_including_references": 7,
   "references": 22,
@@ -56,7 +56,7 @@
   "first_mentions_precede_tables_and_figures": true,
   "undefined_references": false,
   "overfull_boxes": false,
-  "unit_checks": "Implementation unchanged; prior v0.10.0 implementation and statistics tests retained.",
+  "unit_checks": "No implementation change; existing v0.10.0 unit and statistical checks retained.",
   "new_8b_evaluation": {
     "sessions": 12,
     "completed": 10,
@@ -223,8 +223,9 @@
     "results\\alert_success_statistics\\analysis.json": "52e02b7b32fdffe47cf3a281a2c9c77b097c91959e974d86de22da8061c638aa",
     "results\\detection_families\\analysis.json": "a174ef709add5d0609f72b0c2ef416cffbec75c59e14c68efcfc5066f51581a8"
   },
-  "manuscript_pdf_sha256": "9434d4e7663829966cb58520e1afcb096ebcb6f4749abc64999c2d2a58387ce7",
-  "manuscript_source_sha256": "48bfcc0fc629ffb0dd4c2aaa22c776943dae36bc9e382bdfa4931d97c926f890",
-  "standalone_source_sha256": "42f7b387c97cfc7bf19586a7ba5cbcb5fb0c59362e542f888dca6eed3eadf285",
-  "visual_review": "Final pages rendered and inspected; table/figure labels and references checked."
+  "manuscript_pdf_sha256": "2d8facb0bdc7a13e2ebcbeeeaf2d0da46b60611ddfa3fc3f94df24c5c139bb61",
+  "manuscript_source_sha256": "1e55de622578dc61b2fe2142e4a77f7589afe1f957e24c86b0b4e4c360f83794",
+  "standalone_source_sha256": "8c710248aff3acd2258b5fc12a2420aac9db0ccf293bcaf3f6fc5da9e742fad6",
+  "visual_review": "Final pages rendered and inspected; table/figure labels and references checked.",
+  "evidence_files_preserved_this_revision": 130
 }
