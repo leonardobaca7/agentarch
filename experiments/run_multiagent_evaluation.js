@@ -55,7 +55,7 @@ async function main() {
     const append = (file, value) => fs.appendFileSync(path.join(output, file), JSON.stringify(value) + '\n');
     const spec = getSystemSpec();
     const audits = [];
-    const monitor = new AgentArchOtelProcessor(spec, event => { audits.push(event); append('audit.jsonl', event); });
+    const monitor = new AgentArchOtelProcessor(spec, event => { audits.push(event); append('audit.jsonl', event); }, { evidenceMode: 'legacy' });
     const exporter = {
         export(spans, done) {
             for (const span of spans) append('spans.jsonl', { name: span.name, ...span.spanContext(),

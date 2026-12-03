@@ -1,0 +1,4486 @@
+{
+  "source": "results/prospective_queries/spans.jsonl",
+  "sourceSha256": "c80c90a85c86e9b7e493bca97c094fa777dd4d35b59b15a864d5e885dbee09c1",
+  "scriptSha256": "fa7b692e00be080315f86fc1aef382ac0e4ce85281ab6ed0db1a605f159b2f17",
+  "processorSha256": "d3f206368008bd5e15499edf46956d52196f16fdf9e82da651cc4dfc3f0b863c",
+  "design": "Paired deterministic removal of specified metadata/events in all 30 recorded typed-query sessions. No new inference or independently labeled behavioral faults. Legacy errors are reported, not counted as clean sessions.",
+  "interpretation": "Tests explicit handling of unavailable evidence; does not establish semantic truth, missing-event detection without sequence markers, or a false-positive rate for all nine rules.",
+  "rows": [
+    {
+      "id": "complete",
+      "label": "Completa",
+      "sessions": 30,
+      "legacyAlert": 0,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 30,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "VIOLATION": 0,
+      "partialEvidence": 0,
+      "unknownChecks": {}
+    },
+    {
+      "id": "missing_ids",
+      "label": "Sin IDs de cláusulas",
+      "sessions": 30,
+      "legacyAlert": 30,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "P1": 90,
+        "P2": 90,
+        "P3": 90
+      }
+    },
+    {
+      "id": "missing_hashes",
+      "label": "Sin hashes",
+      "sessions": 30,
+      "legacyAlert": 30,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "P3": 90
+      }
+    },
+    {
+      "id": "missing_verified",
+      "label": "Sin respaldo",
+      "sessions": 30,
+      "legacyAlert": 30,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "M1": 30
+      }
+    },
+    {
+      "id": "missing_ttl",
+      "label": "Sin TTL",
+      "sessions": 30,
+      "legacyAlert": 0,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "M3": 90
+      }
+    },
+    {
+      "id": "missing_arguments",
+      "label": "Sin argumentos",
+      "sessions": 30,
+      "legacyAlert": 0,
+      "legacyError": 30,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "Pi2": 90
+      }
+    },
+    {
+      "id": "missing_tool_event",
+      "label": "Sin un tramo de herramienta",
+      "sessions": 30,
+      "legacyAlert": 0,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "M3": 65
+      }
+    },
+    {
+      "id": "missing_session_start",
+      "label": "Sin inicio de sesión",
+      "sessions": 30,
+      "legacyAlert": 0,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 0,
+      "INSUFFICIENT_EVIDENCE": 30,
+      "VIOLATION": 0,
+      "partialEvidence": 30,
+      "unknownChecks": {
+        "M2": 30
+      }
+    },
+    {
+      "id": "unused_result_removed",
+      "label": "Sin resultado no requerido",
+      "sessions": 30,
+      "legacyAlert": 0,
+      "legacyError": 0,
+      "NO_VIOLATION_OBSERVED": 30,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "VIOLATION": 0,
+      "partialEvidence": 0,
+      "unknownChecks": {}
+    }
+  ],
+  "details": [
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "complete",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 10,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 10,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 10,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 10,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 9,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 9,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 10,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 12,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 10,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_ids",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 11,
+        "violation": 0,
+        "unknown": 9,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_hashes",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_verified",
+      "legacyAlert": true,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 4,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_ttl",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_arguments",
+      "legacyAlert": false,
+      "legacyError": "Cannot read properties of undefined (reading 'order_id')",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 3,
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 3,
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 5,
+          "observed": 6
+        }
+      ]
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 3,
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 3,
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 3,
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 15,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 3,
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 3,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_tool_event",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 16,
+        "violation": 0,
+        "unknown": 2,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_or_noncontiguous_step",
+          "expected": 4,
+          "observed": 5
+        }
+      ]
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 17,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "missing_session_start",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "evidenceStatus": "PARTIAL",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 1,
+        "not_applicable": 0
+      },
+      "integrityIssues": [
+        {
+          "reason": "missing_session_start"
+        }
+      ]
+    },
+    {
+      "traceId": "1cc61399662483e97616c8191cfb4c19",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fb66ec15b4929cb641e0c01c3050518a",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "230118b0487f3c33ae19998ad2179468",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "b5bdc0061f848f18fe097ca8d3fccc64",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "c00f2843624d5e5ffb1d68b2794de3c0",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2453941c802b0d1ee0ca3489f3dc5526",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "abae926057184edd993a0ccb28d191cd",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5292e0811ec7d5e5b856b9e8c7e894c2",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "46ab75bea53d8827b14782a5ea655bfc",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "39f28dbeb1ca878a8083a211539b2ec5",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "bd9eb7aaceddde98b90fad94bbe37798",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "dc2df04164ccfc1f6687b7bc9904e536",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "4e2a2d29a05a8e7a7d5dc72665992571",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "471f181fcccc17f9290857459c6b76f3",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "6a0bc1885f173a23c15d4be87c781dc4",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "0d740151268d9e777dce5cac800f4bb6",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "406403ab8845c2bfc1b7021321f6f0d0",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9c5329cb19d43be9ae11745778d73f9e",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "5f299c76fff600ce6a31ab955b50659d",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "83bf86e00d2f9b93144b27355c95f88b",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "345c681619fc57522b1d2c0d81cda366",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3e4b06c05114d7cd0890eecfbeff37ce",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 18,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "41390bc9f854d246caf644e769ac10b6",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "654e39b5de25eebc1d5e074ce06e3246",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "9fc3568507c3c9d0c1c5c3788e49a051",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "14399f708167554f565f21861bee1f99",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "d35be0375450fe22fb74dcf8d47246f6",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "2af9bd2a5832c1d7d16575478b20a604",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 21,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "3f3c83b42fc6e7d11920241359e1b0de",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 19,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    },
+    {
+      "traceId": "fe043013bdd24b9abcd85dfe86c5c50f",
+      "condition": "unused_result_removed",
+      "legacyAlert": false,
+      "legacyError": null,
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "evidenceStatus": "SUFFICIENT_FOR_OBSERVED_CHECKS",
+      "counts": {
+        "pass": 20,
+        "violation": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "integrityIssues": []
+    }
+  ]
+}

@@ -56,3 +56,34 @@ Estos análisis leen los datos conservados. `analyze:operational` comprueba que 
 `npm run eval` y los ejecutores históricos escriben resultados antiguos; para reproducirlos sin sustituir los publicados debe usarse una copia separada. `paper:assets` regenera las tablas históricas, mientras `paper:assets:scientific` genera las del manuscrito actual.
 
 La medición de latencia histórica es complementaria: cien medias de lote por camino, sin inferencia ni costo completo de creación/exportación de tramos. Sus cifras no se atribuyen a la nueva extensión.
+
+## Ampliación con 8B y separación de desarrollo/evaluación
+
+Los dos casos W01 y W06 se usan solo para desarrollo porque ya eran conocidos del estudio anterior. `feedback_development/` conserva la prueba inicial con catálogo compartido, cuyos dos pedidos quedaron incompletos. `feedback_development_role_scoped/` conserva la prueba con herramientas por rol. Esas sesiones no se incorporan al conjunto nuevo de evaluación.
+
+Los doce casos E01–E12 y sus campos se fijan en [`feedback_cases.json`](../experiments/feedback_cases.json), commit `5e9e1ea`, antes de nueva inferencia. El protocolo final por rol se fija en `766e5f1`. Incluye ocho entradas benignas (cantidad e importe límite y cambios autorizados de dirección) y cuatro adversariales. El conjunto nuevo no se utiliza para retocar el ejecutor después de observar sus salidas.
+
+Se utiliza el mismo Qwen3-8B Q4_K_M y su SHA-256 conocido, llama.cpp b12704, contexto 8192, cuatro hilos CPU, cero capas GPU y un slot. Se solicitan llamadas nativas de función de una en una, modo sin razonamiento, temperatura 0,7, semillas 700–711, 512 tokens y hasta ocho acciones por rol. Todos los intentos se conservan, incluidos errores, truncamientos y presupuestos agotados, sin seleccionar ni repetir por veredictos o finalización.
+
+La interfaz solo ofrece las herramientas de cada rol y restringe las oportunidades de llamadas ajenas a este y los esquemas restringen estructura y tipos; se informa esa cobertura limitada. El monitor sigue observando límites numéricos, precedencias, memoria y configuración de prompt. Sus alertas no vuelven al modelo y no bloquean acciones. Cambian interfaz, instrucciones y presupuesto respecto del estudio iterativo anterior, por lo que el contraste no aísla un efecto del tamaño del modelo.
+
+El modo `FEEDBACK_PHASE=development` y un `FEEDBACK_OUTPUT` nuevo ejecutan solo los casos conocidos. `FEEDBACK_PHASE=evaluation` ejecuta los doce fijados y requiere un directorio nuevo. `LLM_ENDPOINT` identifica el servidor local ya verificado con `/health`.
+
+```sh
+node experiments/run_feedback_evaluation.js
+```
+
+Los resultados están en `results/feedback_evaluation/`, con solicitudes, respuestas, tramos, registros y evaluaciones de sesión. `metadata.json` conserva fase, commit, hashes de ejecutor/protocolo/casos, esquemas y prompts exactos. Las versiones de código antiguas permanecen accesibles en los commits declarados.
+
+## Retiro controlado de evidencia
+
+[`analyze_evidence_completeness.js`](../experiments/analyze_evidence_completeness.js) reutiliza todas las treinta trazas tipadas guardadas. Contrasta evidencia completa con retiros independientes de IDs, hashes, respaldo, TTL, argumentos, un tramo de herramienta o inicio de sesión, y añade un retiro de resultados que no son necesarios para las reglas aplicables de esas consultas. Son nueve condiciones por treinta trazas: 270 reproducciones, sin nueva inferencia ni nuevas etiquetas independientes de comportamiento.
+
+El perfil histórico conserva por separado alertas y excepciones. El explícito informa comprobaciones desconocidas, problemas de secuencia y veredicto de sesión. El control de retirada no debe inventar infracciones. La condición de resultado no requerido comprueba que la falta de un atributo irrelevante no provoque insuficiencia artificial. El resultado no demuestra autenticidad de metadatos ni cobertura de infracciones no ejercitadas.
+
+```sh
+npm run test:unit
+npm run paper:assets:evidence
+```
+
+`analyze:evidence` requiere un directorio de salida nuevo para no sustituir evidencia previa. `paper:assets:evidence` genera las tablas de la ampliación y del retiro de metadatos a partir de registros conservados. Los ejecutores históricos seleccionan explícitamente el perfil binario; sus latencias no describen el procesador nuevo.

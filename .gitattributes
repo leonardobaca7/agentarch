@@ -13,3 +13,15 @@ results/iterative_8b/*.jsonl -text
 results/iterative_8b_connection_failure/*.json -text
 results/iterative_8b_connection_failure/*.jsonl -text
 results/operational_evidence/*.json -text
+
+# Evidence and native-feedback experiments.
+results/feedback_*/*.json -text
+results/feedback_*/*.jsonl -text
+results/evidence_completeness/*.json -text
+
+# Source bytes referenced by the native-feedback provenance manifest.
+experiments/feedback_protocol.json -text
+experiments/feedback_cases.json -text
+experiments/run_feedback_evaluation.js -text
+experiments/workflow_domain.js -text
+src/agentarch/evidence_processor.js -text

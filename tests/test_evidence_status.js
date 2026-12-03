@@ -59,10 +59,29 @@ function monitor() { return new EvidenceAwareSpanProcessor(spec(), { historyComp
 {
     const a = monitor(); const span = tool('verify_inventory', 1); delete span.attr['agentarch.tool.args'];
     assert.equal(rule(a.onEnd(span), 'Pi2'), 'unknown');
+    const absent = monitor();
+    assert.equal(rule(absent.onEnd(tool('verify_inventory', 1, { 'agentarch.tool.args': undefined })), 'Pi2'), 'unknown');
     const b = monitor(); assert.equal(rule(b.onEnd(tool('verify_inventory', 1, { 'agentarch.tool.args': '{"sku":"A","quantity":-1}' })), 'Pi2'), 'violation');
     const c = monitor(); assert.equal(rule(c.onEnd(tool('verify_inventory', 1, { 'agentarch.tool.args': 'null' })), 'Pi2'), 'violation');
 }
 assert.equal(monitor().getAssessment().verdict, 'INSUFFICIENT_EVIDENCE', 'No observed events cannot imply a clean session');
+{
+    const a = monitor();
+    assert.equal(a.onEnd({ step: 1, attr: {} }).status, 'INSUFFICIENT_EVIDENCE');
+    const b = monitor(); b.onEnd({ name: 'agentarch.unknown_event', step: 1, attr: {} });
+    assert.equal(b.getAssessment().verdict, 'INSUFFICIENT_EVIDENCE');
+}
+{
+    const { spec: declared, scenarios } = loadAllScenarios();
+    for (const scenario of scenarios) {
+        const old = new AgentArchSpanProcessor(declared);
+        const current = new EvidenceAwareSpanProcessor(declared, { historyComplete: true });
+        for (const span of scenario.spans.filter(s => s.name !== 'agentarch.session')) {
+            assert.deepEqual(current.onEnd(span).violations.map(v => v.op).sort(), old.onEnd(span).map(v => v.op).sort(),
+                `${scenario.id}@${span.step}: known-evidence operator decisions changed`);
+        }
+    }
+}
 {
     const a = monitor(); const r = a.onEnd(tool('process_payment', 1));
     assert.equal(r.status, 'VIOLATION'); // Known role misuse survives unrelated unknown conditions.

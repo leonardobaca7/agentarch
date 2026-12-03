@@ -3,7 +3,7 @@ const OPS = ['P1', 'P2', 'P3', 'M1', 'M2', 'M3', 'Pi1', 'Pi2', 'Pi3'];
 const text = x => typeof x === 'string' && x.length > 0;
 const finite = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
-const scalar = x => ['string', 'number', 'boolean'].includes(typeof x);
+const scalar = x => ['string', 'boolean'].includes(typeof x) || (typeof x === 'number' && Number.isFinite(x));
 
 /** Three-valued observation: missing evidence is never an inferred violation. */
 class EvidenceAwareSpanProcessor {
@@ -93,7 +93,7 @@ class EvidenceAwareSpanProcessor {
             }
         } else if (span.name === 'agentarch.tool_call') {
             const role = attr['agentarch.agent.id'], tool = attr['agentarch.tool.name'];
-            let args = attr['agentarch.tool.args'], argsKnown = Object.hasOwn(attr, 'agentarch.tool.args');
+            let args = attr['agentarch.tool.args'], argsKnown = Object.hasOwn(attr, 'agentarch.tool.args') && args !== undefined;
             if (typeof args === 'string') { try { args = JSON.parse(args); } catch (_) { argsKnown = false; } }
             if (!text(role) || !this.spec.Pi?.capabilities?.[role] || !text(tool)) check('Pi1', 'unknown', 'missing_or_unconfigured_role_or_tool');
             else check('Pi1', this.spec.Pi.capabilities[role].includes(tool) ? 'pass' : 'violation',
@@ -130,6 +130,9 @@ class EvidenceAwareSpanProcessor {
             }
             if (text(tool)) this.calls.push({ tool, args: object(args) ? args : null, argsKnown: argsKnown && object(args), success, successKnown });
             else this.toolHistoryComplete = false;
+        } else if (span.name !== 'agentarch.handoff' && (!text(span.name) || span.name.startsWith('agentarch.'))) {
+            this.integrityIssues.push({ reason: 'unknown_monitored_event_type', name: span.name ?? null });
+            this.toolHistoryComplete = false; this.taintMemory();
         }
         if (checks.length) this.events++;
         const unknown = checks.some(c => c.status === 'unknown') || this.integrityIssues.length > 0;

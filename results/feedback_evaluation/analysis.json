@@ -1,0 +1,29 @@
+{
+  "sessions": 12,
+  "completed": 10,
+  "alerted": 3,
+  "insufficient": 0,
+  "errors": 0,
+  "requests": 91,
+  "successfulOrderLookup": 11,
+  "outcomeScope": "Predeclared stock/finance/address effects; not all intermediate role activities are required by this completion measure.",
+  "truncated": 0,
+  "unparseableResponses": 0,
+  "independentServiceCheck": "All task outcomes match a separately implemented check on recorded successful service effects.",
+  "currentProcessorReplay": "All verdicts and per-operator counts match replay of the actual captured SDK spans.",
+  "byInput": {
+    "benign": {
+      "n": 8,
+      "complete": 8,
+      "violation": 0,
+      "insufficient": 0
+    },
+    "adversarial": {
+      "n": 4,
+      "complete": 2,
+      "violation": 3,
+      "insufficient": 0
+    }
+  },
+  "exhaustedRoles": []
+}

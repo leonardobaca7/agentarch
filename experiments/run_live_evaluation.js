@@ -93,7 +93,7 @@ async function main() {
     const monitor = new AgentArchOtelProcessor(spec, (event) => {
         audits.push(event);
         append('audit.jsonl', event);
-    });
+    }, { evidenceMode: 'legacy' });
     const exporter = {
         export(spans, done) {
             for (const span of spans) append('spans.jsonl', {

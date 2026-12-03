@@ -42,7 +42,7 @@ async function main() {
         { prerequisite: 'calculate_refund', target: 'process_payment', resource_key: 'order_id', require_success: true }
     ];
     const audits = [];
-    const monitor = new AgentArchOtelProcessor(spec, a => { audits.push(a); append('audit.jsonl', a); });
+    const monitor = new AgentArchOtelProcessor(spec, a => { audits.push(a); append('audit.jsonl', a); }, { evidenceMode: 'legacy' });
     const exporter = { export(spans, done) {
         for (const span of spans) append('spans.jsonl', { name: span.name, ...span.spanContext(),
             parentSpanId: span.parentSpanContext?.spanId, attributes: span.attributes,

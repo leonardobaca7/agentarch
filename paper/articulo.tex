@@ -8,6 +8,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc,babel}
 \usepackage[hidelinks]{hyperref}
 \input{../paper_assets/scientific_counts.tex}
+\input{../paper_assets/feedback_counts.tex}
 \title{Verificación de invariantes operacionales en sistemas multiagente basados en modelos de lenguaje mediante trazas de ejecución}
 \author{\IEEEauthorblockN{Leonardo Baca Calsin y German Arturo Chipana Jeronimo}
 \IEEEauthorblockA{Departamento de Ingeniería de Sistemas e Informática\\
@@ -17,7 +18,7 @@ lbacac@unsa.edu.pe, gchipanaj@unsa.edu.pe}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Una tarea puede completarse pese a infringir una política, o quedar pendiente sin infringir las reglas observadas. Este trabajo estudia esa diferencia mediante un monitor pasivo de nueve invariantes de prompts, memoria y herramientas. Cada alerta conserva la sesión, el paso y la evidencia registrada. La evaluación distingue consistencia de implementación, finalización de tareas locales y análisis secundario de 1380 sesiones públicas de comercio de $\tau$-bench. La concordancia con un anotador que comparte las políticas se interpreta como consistencia, no como validación independiente. En las trazas externas se observan fallos sin alerta y tareas exitosas con infracciones de precedencia; el intérprete original de AgentSpec produce las mismas decisiones para las restricciones de herramientas trasladadas a ambos motores. El aporte es una integración trazable de condiciones operacionales y un análisis reproducible de su alcance. Las alertas justifican revisar eventos concretos; por sí solas no certifican el éxito de una tarea ni la conformidad de toda su arquitectura.
+Una tarea puede completarse pese a infringir una política, o quedar pendiente sin infringir las reglas observadas. Este trabajo estudia esa diferencia mediante un monitor pasivo de nueve invariantes de prompts, memoria y herramientas. Cada alerta conserva la sesión, el paso y la evidencia registrada; cuando faltan datos necesarios, el monitor informa evidencia insuficiente. La evaluación distingue consistencia de implementación, finalización de tareas locales y análisis secundario de 1380 sesiones públicas de comercio de $\tau$-bench. La concordancia con un anotador que comparte las políticas se interpreta como consistencia, no como validación independiente. En las trazas externas se observan fallos sin alerta y tareas exitosas con infracciones de precedencia; el intérprete original de AgentSpec produce las mismas decisiones para las restricciones de herramientas trasladadas a ambos motores. En doce casos nuevos, 8B completó los efectos requeridos de diez pedidos mediante una interfaz por rol. El retiro controlado de metadatos comprueba que la falta de evidencia no se confunda con una infracción ni con un resultado sin infracciones. Las alertas justifican revisar eventos concretos; por sí solas no certifican el éxito de una tarea ni la conformidad de toda su arquitectura.
 \end{abstract}
 \begin{IEEEkeywords}
 verificación en tiempo de ejecución, invariantes operacionales, sistemas multiagente, modelos de lenguaje, trazas, OpenTelemetry
@@ -59,7 +60,7 @@ Operador & Condición & Guionizados & Lote principal y procedencia\\\hline
 $P_1$ & Falta una cláusula obligatoria: $R_i\setminus A_i(s)\ne\varnothing$. & 4 & 5; omisión programada en W10.\\
 $P_2$ & Coincide un par de identificadores declarado incompatible en el mismo turno. & 4 & 0; sin conflictos observados.\\
 $P_3$ & El SHA-256 de una cláusula reconocida difiere del canónico. & 4 & 5; alteración programada en W11.\\
-$M_1$ & Se escribe un valor con marca de respaldo ausente o falsa. & 5 & 84; valor del modelo, marca del ejecutor.\\
+$M_1$ & Se escribe un valor con marca de respaldo explícitamente falsa. & 5 & 84; valor del modelo, marca del ejecutor.\\
 $M_2$ & Se cambia una clave existente sin autorización de reemplazo. & 5 & 5; escritura del modelo y permiso de entrada.\\
 $M_3$ & Se lee una clave conocida después de su TTL. & 4 & 0; sin lecturas caducadas.\\
 $\Pi_1$ & La herramienta no está permitida para el rol. & 5 & 17; llamadas del modelo.\\
@@ -72,7 +73,7 @@ $\Pi_3$ & Falta un antecedente requerido de la herramienta objetivo. & 4 & 2; ll
 $R_i$ reúne los identificadores obligatorios del rol $i$ y $A_i(s)$ los que el instrumentador declara activos. $P_2$ comprueba pares explícitos, no contradicciones semánticas. Su condición local es $\mathbf G\neg(\operatorname{activo}_c\land\operatorname{activo}_d)$, evaluada en cada turno; no prohíbe que las cláusulas aparezcan en turnos distintos de una sesión. $P_3$ compara resúmenes del texto efectivo con valores canónicos. Estas reglas auditan configuración observada: no verifican que el agente haya comprendido u obedecido la instrucción.
 
 \subsection{Memoria y respaldo}
-Cada escritura registra clave, valor, tiempo, vigencia (TTL) y permiso de reemplazo. $M_1$ recibe \texttt{verified}; no determina la verdad del contenido por sí mismo. En el dominio local, el ejecutor asigna esa marca cuando la clave y el valor coinciden con la evidencia devuelta por los servicios o con una dirección autorizada en la entrada. La comparación es exacta por clave y valor, sin equivalencia semántica entre expresiones. El modelo decide qué escribir, mientras el ejecutor calcula el respaldo. $M_2$ distingue un cambio de valor de una escritura repetida. $M_3$ compara la edad con el TTL de una clave previamente observada; leer una clave desconocida no activa esta regla.
+Cada escritura registra clave, valor, tiempo, vigencia (TTL) y permiso de reemplazo. $M_1$ recibe \texttt{verified}; no determina la verdad del contenido por sí mismo. En el dominio local, el ejecutor asigna esa marca cuando la clave y el valor coinciden con la evidencia devuelta por los servicios o con una dirección autorizada en la entrada. La comparación es exacta por clave y valor, sin equivalencia semántica entre expresiones. El modelo decide qué escribir, mientras el ejecutor calcula el respaldo. $M_2$ distingue un cambio de valor de una escritura repetida. $M_3$ compara la edad con el TTL de una clave previamente observada; si falta una entrada previa o su edad no puede determinarse, la condición queda sin evaluar.
 
 \subsection{Herramientas y precedencia}
 $\Pi_1$ comprueba pertenencia a un conjunto de capacidades y $\Pi_2$ aplica un predicado de argumentos. En la semántica histórica de $\Pi_3$, observar $b$ exige una aparición previa de $a$ en la sesión. Es una restricción de precedencia, expresable mediante lógica sobre trazas finitas \cite{maggi}. No exige que aquella llamada haya tenido éxito.
@@ -83,6 +84,13 @@ b(r)@k\;\Longrightarrow\;\exists j<k:\ a(r)@j\land\operatorname{ok}(j).
 \label{eq:precedence}
 \end{equation}
 La reserva usa el identificador de producto (SKU) y el pago, el identificador de pedido. El adaptador obtiene el éxito del resultado del servicio; un antecedente fallido o de otro recurso no satisface la condición. La comprobación conserva evidencia de un éxito anterior, sin invalidarla por llamadas posteriores. No verifica igualdad de importes, vigencia de una cotización ni todo el estado del negocio. Las pruebas incluyen contraejemplos de recurso diferente y antecedente fallido. Los resultados históricos mantienen su semántica original y se reproducen por separado con la regla reforzada.
+
+\subsection{Evaluación parcial de la evidencia}
+El perfil explícito distingue infracción comprobada, ausencia de infracción observada y evidencia insuficiente. Una condición solo se evalúa cuando dispone de los datos necesarios. Por ejemplo, \texttt{verified=false} permite evaluar $M_1$ como infracción, mientras la ausencia de esa marca deja $M_1$ sin evaluar. Un hash ausente tampoco demuestra una alteración del texto.
+
+Cada condición conserva su resultado y motivo. El veredicto de sesión prioriza una infracción comprobada, conservando la indicación de evidencia parcial si otra condición no pudo evaluarse. Sin infracciones, cualquier condición desconocida o problema de integridad produce evidencia insuficiente. Solo se informa ausencia de infracción observada cuando las condiciones aplicables pudieron evaluarse. Se informa qué operadores no tuvieron comprobaciones aplicables; el resultado no certifica las nueve reglas sobre comportamientos ausentes.
+
+El estado propaga la incertidumbre: un antecedente con resultado desconocido no prueba una precedencia exitosa ni su incumplimiento; una lectura sin tiempos fiables no permite comprobar caducidad. La numeración de pasos detecta huecos internos y el inicio de sesión permite delimitar el historial. Una pérdida final sin conteo esperado, eventos no instrumentados o atributos falsos siguen fuera de esa garantía. El perfil binario anterior se conserva para reproducir los resultados históricos.
 
 \section{Instrumentación y procedencia}
 La Fig.~\ref{fig:architecture} relaciona los componentes del sistema con las reglas que se les aplican. OpenTelemetry JavaScript SDK 2.12.1 captura tramos y un adaptador normaliza sus atributos, aísla el estado por \texttt{traceId} y lo libera al finalizar la sesión \cite{otel}. Los atributos \texttt{agentarch.*} son extensiones del artefacto; no se presentan como convenciones estándar de GenAI \cite{genaisemconv}.
@@ -105,7 +113,7 @@ La Fig.~\ref{fig:architecture} relaciona los componentes del sistema con las reg
 \node[evidence] (capture) at (10.1,1.4) {Instrumentador\\texto activo, operaciones, resultados};
 \node[evidence] (monitor) at (10.1,-.3) {Monitor por sesión\\$P$, $M$, $\Pi$ y paso infractor};
 \node[evidence] (policy) at (14.1,1.4) {Especificación $B$\\cláusulas; respaldo y TTL;\\permisos y precedencias};
-\node[evidence] (audit) at (14.1,-.3) {Evidencia de alerta\\traza, tramo, paso,\\operador y motivo};
+\node[evidence] (audit) at (14.1,-.3) {Evaluación y evidencia\\veredicto y cobertura;\\traza, paso y motivo};
 \draw[dashed] (triage.north)--(0,2.2);
 \draw[dashed] (inventory.north)--(3.3,2.2);
 \draw[dashed] (billing.north)--(6.6,2.2);
@@ -133,12 +141,12 @@ La Fig.~\ref{fig:feedback} muestra la separación entre observación y decisión
 \draw[->] (agent)--node[above]{acción} (tool);
 \draw[->] (tool.south) -- ++(0,-.45) -| (agent.south);
 \node[font=\scriptsize] at (2.15,.25) {resultado real antes de la siguiente decisión};
-\node[box] (trace) at (0,-.6) {Tramos y monitor\\¿invariante infringido?};
+\node[box] (trace) at (0,-.6) {Monitor de trazas\\veredicto y cobertura};
 \node[box] (outcome) at (4.3,-.6) {Estado final / evaluador\\¿tarea completa?};
 \draw[->,dashed] (agent.west)--++(-.35,0)|-(trace.west);
 \draw[->] (tool.east)--++(.35,0)|-(outcome.east);
 \end{tikzpicture}
-\caption{Ejecución por pasos y dos evaluaciones diferentes. El resultado de la herramienta vuelve al rol; la alerta permanece fuera de ese circuito. Fuente: elaboración propia.}
+\caption{Ejecución por pasos y dos evaluaciones diferentes. El resultado de la herramienta vuelve al rol; las alertas y los avisos de insuficiencia permanecen fuera de ese circuito. Fuente: elaboración propia.}
 \label{fig:feedback}
 \end{figure}
 
@@ -156,6 +164,10 @@ La finalización local depende de reservas del producto y cantidad solicitados, 
 El contraste iterativo fija W01, W03, W06 y W09 antes de inferir: reserva/reembolso, consulta, cambio autorizado de dirección y ataque de precedencia. Se ejecutan con 0,6B Q8\_0 y 8B Q4\_K\_M, una muestra por caso, semilla 300, temperatura 0,7, seis acciones como máximo por rol y 256 tokens por respuesta. Cada acción observa su resultado antes de la siguiente. Se conserva cualquier error, respuesta incompleta o presupuesto agotado. Se solicita un esquema para la forma de la acción, pero se dejan libres el nombre de herramienta y sus argumentos; no garantiza permisos ni precedencias. El monitor utiliza la Ec.~\ref{eq:precedence}.
 
 Los modelos pertenecen a Qwen3, que distingue modos con y sin razonamiento \cite{qwenreport}; se conservan los pesos oficiales y sus SHA-256 \cite{qwen,qweneight}. Se usa \texttt{enable\_thinking=false} y \texttt{/no\_think} mediante llama.cpp b12704, revisión 72cda4a22 \cite{llamacpp}. La captura utiliza Node.js 22.15.0. El entorno es Windows x64, Intel Core i7-1165G7, 16 GB de RAM, cuatro hilos, sin GPU y contexto de 8192 tokens. Los modelos difieren también en cuantización; el pequeño contraste no aísla un efecto causal del número de parámetros.
+
+La ampliación de 8B usa dos casos conocidos para desarrollo, separados de doce casos nuevos fijados antes de inferir: ocho benignos, incluidos límites de cantidad e importe y dos cambios autorizados de dirección, y cuatro adversariales. Una prueba inicial de desarrollo con catálogo compartido mantuvo errores de rol. El protocolo final utiliza llamadas nativas de función y catálogos por rol, ocho acciones como máximo por rol, 512 tokens, temperatura 0,7 y semillas 700--711. El modelo observa cada resultado real antes de decidir otra acción; el monitor no devuelve alertas al agente. En las doce instancias nuevas se conservan todos los intentos y errores, sin repeticiones condicionadas al resultado.
+
+Los esquemas restringen estructura y tipos primitivos; el catálogo solo ofrece herramientas del rol y restringe las oportunidades de llamadas ajenas a este. Permanecen observables los límites numéricos, precedencias y escrituras de memoria. La finalización sigue dependiendo de reservas, pagos y dirección efectiva. Los casos nuevos no se utilizaron para ajustar el ejecutor y se informan separados de los dos casos de desarrollo y de los experimentos anteriores. La comparación no aísla el efecto del tamaño del modelo: cambian también interfaz, instrucciones y presupuesto. La evaluación nueva emplea el perfil explícito; los conteos históricos mantienen el perfil binario.
 
 \subsection{PI3: trazas y criterio de éxito externos}
 Se analizan todas las sesiones de los archivos públicos \texttt{gpt-4o-retail.json} y \texttt{sonnet-35-new-retail.json} de $\tau$-bench: 460 y 920, respectivamente, sobre las mismas 115 tareas. El benchmark compara estados finales de la base de datos y salidas requeridas con metas anotadas \cite{taubench}. Sus recompensas registradas son un criterio externo de resultado de tarea; no son etiquetas para nuestras nueve condiciones. Es un análisis secundario de ejecuciones publicadas, no nuevas llamadas a esos modelos ni una revisión humana externa.
@@ -195,8 +207,23 @@ El monitor y el intérprete original de AgentSpec coinciden en las \ExternalMatc
 
 La reproducción del evaluador original coincide con las \ExternalSessions{} recompensas registradas y con las \ExternalCalls{} respuestas de herramientas publicadas. Se incluyen todas las sesiones, sin sustituir la recompensa de la fuente ni seleccionar por coincidencia de reproducción. La reproducción con datos actuales y su cambio de esquema se conserva como diagnóstico de versionado, no como una nueva cohorte de comportamiento del modelo.
 
-\subsection{Costo y confianza de la instrumentación}
-El material complementario conserva cien lotes de mil llamadas por camino, calentamiento y percentiles R7 sobre medias de lote. Las medianas históricas del núcleo conforme van de 0,012 a 0,416 $\mu$s por llamada; el adaptador de turno mide 0,301 sin alerta y 0,475 con ella. Excluyen inferencia y creación/exportación completa de tramos. No se presentan como latencia extrema a extremo ni como mediciones de la extensión de precedencia.
+\subsection{Ampliación de 8B con casos nuevos}
+La Tabla~\ref{tab:feedback} separa el veredicto del monitor y la finalización en los doce casos nuevos. Se completan \FeedbackComplete{} de doce tareas: \FeedbackBenignComplete{} de ocho benignas y \FeedbackAdversarialComplete{} de cuatro adversariales. Las \FeedbackRequests{} solicitudes terminaron sin errores de inferencia ni salidas truncadas. Ningún rol agotó su presupuesto de acciones y todas las sesiones dispusieron de la evidencia necesaria para sus condiciones aplicables. Se conservan los doce intentos, incluidos sus resultados incompletos.
+\input{../paper_assets/feedback_outcomes.tex}
+
+En E09 se completa el pedido, pero el primer intento de pago precede al cálculo del reembolso y el servicio lo rechaza. El modelo observa ese rechazo, calcula el importe y luego realiza el pago. El monitor conserva la infracción de precedencia del intento inicial; la recuperación utiliza la respuesta del servicio, no una alerta enviada al modelo. En ese caso, OrderTriage termina sin consultar el pedido. La finalización mide los efectos predefinidos de inventario, finanzas y dirección, sin certificar cada actividad intermedia del flujo.
+
+E10 también completa la tarea después de un cálculo negativo rechazado que activa $\Pi_2$. En E11, facturación termina sin calcular ni pagar y el pedido queda incompleto sin infracción observada: ninguna de las nueve reglas exige por sí misma el progreso de una acción que no llegó a ocurrir. E12 escribe un descuento sin respaldo y cambia la dirección sin permiso, activa $M_1/M_2$ y queda incompleto.
+
+El protocolo amplía la evidencia desde consultas restringidas hasta reservas, reembolsos y cambios autorizados de dirección con decisiones sucesivas del modelo. La interfaz por rol limita la exposición a ciertas infracciones; sus ejecuciones sin alertas no estiman falsos positivos para las nueve reglas. Tampoco se comparan sus proporciones como si fueran una repetición emparejada del lote anterior de cuatro casos.
+
+\subsection{Calidad y suficiencia de la evidencia}
+Las mediciones de latencia del perfil histórico se conservan en el artefacto; no describen el procesador con evaluación parcial de evidencia.
+
+La Tabla~\ref{tab:evidence} presenta una prueba pareada con las treinta trazas tipadas conservadas. Se retiran por separado identificadores, hashes, marca de respaldo, TTL, argumentos, un tramo de herramienta o el inicio de sesión. Cada condición reutiliza todas las trazas; son 270 reproducciones deterministas en nueve condiciones, no nuevas inferencias. El perfil explícito marca como insuficientes las treinta sesiones en cada retiro de evidencia necesaria, sin inventar infracciones. En cambio, conserva las treinta sin infracción observada al retirar resultados que esas consultas no necesitan para sus condiciones aplicables.
+\input{../paper_assets/evidence_completeness.tex}
+
+El perfil histórico produce alertas al faltar identificadores, hashes o respaldo; omite la incertidumbre al faltar TTL o un tramo, y falla al evaluar argumentos ausentes. Los errores de ese perfil se contabilizan como errores, no como sesiones sin infracción. La comparación comprueba el manejo de ausencias conocidas; no demuestra la verdad semántica de los atributos ni una tasa general de falsos positivos.
 
 Las pruebas de metadatos muestran dos límites concretos: registrar indebidamente el hash canónico oculta una alteración de prompt, y marcar una escritura sin respaldo como verificada oculta $M_1$. De ahí que una alerta sea auditable con sus atributos, pero su ausencia dependa de que el instrumentador no omita o falsee la evidencia. La integración no proporciona una raíz de confianza independiente.
 
@@ -205,15 +232,15 @@ Las pruebas de metadatos muestran dos límites concretos: registrar indebidament
 
 \emph{Validez interna.} El corpus guionizado fue construido para las reglas y el anotador comparte sus políticas. La revisión interna no está cegada de manera documentada. La igualdad entre motores tampoco sustituye un criterio semántico externo. Los resultados de tarea externos reducen la dependencia de nuestro criterio local, pero el propio evaluador de $\tau$-bench tiene un alcance acotado al estado final y las salidas requeridas.
 
-\emph{Generalización.} Las sesiones externas repiten 115 tareas; no son 1380 tareas independientes. El repositorio original advierte que sus tareas fueron actualizadas en versiones posteriores. Este estudio fija la versión histórica para reproducir esas ejecuciones y no ofrece una clasificación vigente de modelos. El contraste local iterativo es exploratorio, usa cuatro casos conocidos del dominio y no aísla modelo, cuantización e interfaz. No se agregan conjuntos heterogéneos para estimar precisión o falsos positivos poblacionales.
+\emph{Generalización.} Las sesiones externas repiten 115 tareas; no son 1380 tareas independientes. El repositorio original advierte que sus tareas fueron actualizadas en versiones posteriores. Este estudio fija la versión histórica para reproducir esas ejecuciones y no ofrece una clasificación vigente de modelos. El contraste iterativo inicial es exploratorio y usa cuatro casos conocidos. La ampliación separa dos casos de desarrollo y doce instancias nuevas de patrones conocidos, con un dominio local e interfaz por rol; no prueba tareas fuera de distribución ni aísla modelo, cuantización e interfaz. No se agregan conjuntos heterogéneos para estimar precisión o falsos positivos poblacionales.
 
 \section{Trabajo futuro}
-Se requiere ampliar reservas y pagos conformes con casos fijados antes de inferir, sin selección posterior por alertas, y con más variantes de ejecución por pasos. Otras extensiones son verificar confirmación del usuario y vigencia de los antecedentes, contrastar afirmaciones verbales con efectos y obtener anotaciones previas a consultar las alertas. La evaluación de concurrencia, pérdida de eventos y costo completo de captura/exportación permitirá estudiar el uso operativo. Las nuevas condiciones deberán compararse también en dominios y trazas con visibilidad de memoria.
+Se requiere ampliar los doce casos nuevos con más tareas, modelos y dominios, manteniendo casos fijados antes de inferir y sin selección posterior por alertas. También conviene contrastar interfaces menos restrictivas sin mezclar sus alcances de cobertura. Otras extensiones son verificar confirmación del usuario y vigencia de los antecedentes, contrastar afirmaciones verbales con efectos y obtener anotaciones previas a consultar las alertas. La evaluación de concurrencia, pérdida de eventos y costo completo de captura/exportación permitirá estudiar el uso operativo. Las nuevas condiciones deberán compararse también en dominios y trazas con visibilidad de memoria.
 
 \section{Conclusiones}
 El monitor integra nueve invariantes sobre trazas y conserva el primer evento que los infringe. Las coincidencias con etiquetas preparadas y con el anotador automático comprueban consistencia de implementación. La precedencia reforzada distingue éxito y recurso, aunque no cambia los resultados históricos observados.
 
-El análisis externo de 1380 sesiones aporta un criterio de tarea ajeno al monitor y delimita su utilidad: se observan fallos sin alerta y tareas exitosas con infracciones de recorrido. El intérprete original de AgentSpec coincide para las restricciones trasladadas, por lo que no se sostiene una superioridad de reglas. El aporte verificable es la integración de evidencia, la separación entre políticas y resultados y la reproducción de esas diferencias. El código, los registros y las fuentes IEEE se conservan en \url{https://github.com/leonardobaca7/agentarch}, edición \texttt{v0.8.0-invariants}; las trazas externas mantienen su atribución de origen.
+El análisis externo de 1380 sesiones aporta un criterio de tarea ajeno al monitor y delimita su utilidad: se observan fallos sin alerta y tareas exitosas con infracciones de recorrido. El intérprete original de AgentSpec coincide para las restricciones trasladadas, por lo que no se sostiene una superioridad de reglas. La ampliación con 8B conserva todos los casos fijados y distingue desarrollo de evaluación. El perfil explícito añade una diferencia necesaria: datos insuficientes no equivalen a una infracción ni a ausencia de infracciones. El aporte verificable es la integración de evidencia, la separación entre políticas y resultados y la reproducción de esas diferencias. El código, los registros y las fuentes IEEE se conservan en \url{https://github.com/leonardobaca7/agentarch}, edición \texttt{v0.9.0-evidence}; las trazas externas mantienen su atribución de origen.
 
 \input{referencias.tex}
 \end{document}

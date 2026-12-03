@@ -19,7 +19,7 @@ for (let batch = 0; batch < 100; batch++) {
     for (let offset = 0; offset < paths.length; offset++) {
         const test = paths[(batch + offset) % paths.length];
         let alerts = 0;
-        const processor = test.adapter ? new AgentArchOtelProcessor(spec, () => alerts++) : new AgentArchSpanProcessor(spec);
+        const processor = test.adapter ? new AgentArchOtelProcessor(spec, () => alerts++, { evidenceMode: 'legacy' }) : new AgentArchSpanProcessor(spec);
         let span;
         if (test.adapter) {
             span = { name: 'agentarch.agent_turn', spanContext: () => ({ traceId: 'bench-trace', spanId: 'bench-span' }),
