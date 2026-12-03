@@ -31,3 +31,5 @@ La [bibliografía IEEE](../paper/referencias.tex) y el [registro de fuentes](../
 ## Metadatos históricos
 
 El DOI del benchmark empresarial homónimo publicado en AACL-IJCNLP 2026 es `10.18653/2026.aacl-long.44`, sin `/v1/`, según ACL Anthology. Ese trabajo no forma parte de la bibliografía actual porque no se utiliza para sustentar el monitor. La URL oficial de las convenciones GenAI se mantiene en el repositorio de OpenTelemetry al que redirige su documentación; los atributos `agentarch.*` son propios y no se atribuyen a ese estándar.
+
+22. C. A. Field y A. H. Welsh, “Bootstrapping clustered data”, JRSS B, 69(3), 369–390, 2007. https://doi.org/10.1111/j.1467-9868.2007.00593.x

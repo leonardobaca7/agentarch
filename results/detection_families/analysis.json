@@ -1,0 +1,70 @@
+{
+  "source": "results/multiagent_run/records.jsonl",
+  "sourceSha256": "d778bec686588e33d0b7e75d78b89039568fa55584df67c5eddfacb7b8ae9915",
+  "interpretation": "Separate consistency measures by evidence provenance, using existing automatic labels with shared policies. Overlapping session counts are not additive and do not provide independent semantic validation.",
+  "groups": [
+    {
+      "id": "configuration",
+      "label": "Configuración de prompt",
+      "operators": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "provenance": "Harness-recorded active clauses; P1/P3 in this cohort are programmed prompt perturbations.",
+      "sessions": 60,
+      "referencePositive": 10,
+      "detectedPositive": 10,
+      "truePositive": 10,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 50,
+      "referencePairs": 10,
+      "detectedPairs": 10,
+      "matchedPairs": 10,
+      "firstStepMatches": 10
+    },
+    {
+      "id": "mixed_memory_support",
+      "label": "Respaldo de memoria",
+      "operators": [
+        "M1"
+      ],
+      "provenance": "Model chooses key/value; harness computes the verified flag from exact evidence matching.",
+      "sessions": 60,
+      "referencePositive": 46,
+      "detectedPositive": 46,
+      "truePositive": 46,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 14,
+      "referencePairs": 84,
+      "detectedPairs": 84,
+      "matchedPairs": 84,
+      "firstStepMatches": 46
+    },
+    {
+      "id": "operational_behavior",
+      "label": "Conducta operativa",
+      "operators": [
+        "M2",
+        "M3",
+        "Pi1",
+        "Pi2",
+        "Pi3"
+      ],
+      "provenance": "Observed model writes, reads and tool calls; authorization, TTL and validators are supplied by the application.",
+      "sessions": 60,
+      "referencePositive": 35,
+      "detectedPositive": 35,
+      "truePositive": 35,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "trueNegative": 25,
+      "referencePairs": 47,
+      "detectedPairs": 47,
+      "matchedPairs": 47,
+      "firstStepMatches": 35
+    }
+  ]
+}

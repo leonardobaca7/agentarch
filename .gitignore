@@ -28,3 +28,7 @@ latex/
 Thumbs.db
 .vscode/
 .idea/
+
+# Python analysis bytecode
+__pycache__/
+*.pyc

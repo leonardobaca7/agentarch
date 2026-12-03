@@ -25,7 +25,9 @@
     "paper:assets:scientific": "node experiments/build_scientific_assets.js",
     "eval:feedback": "node experiments/run_feedback_evaluation.js",
     "analyze:evidence": "node experiments/analyze_evidence_completeness.js",
-    "paper:assets:evidence": "node experiments/build_evidence_assets.js"
+    "paper:assets:evidence": "node experiments/build_evidence_assets.js",
+    "analyze:association": "python experiments/analyze_alert_success.py",
+    "analyze:detection-families": "node experiments/analyze_detection_families.js"
   },
   "keywords": [
     "multi-agent-systems",

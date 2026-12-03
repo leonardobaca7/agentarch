@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this operational-invariant trace verifier in your research, please cite this research artifact."
-title: "Verificación de invariantes operacionales en sistemas multiagente basados en modelos de lenguaje mediante trazas de ejecución"
+title: "Verificación de invariantes operacionales en agentes basados en modelos de lenguaje mediante trazas de ejecución"
 authors:
   - family-names: "Baca Calsin"
     given-names: "Leonardo"
@@ -10,7 +10,7 @@ authors:
     given-names: "German Arturo"
     affiliation: "Universidad Nacional de San Agustín de Arequipa (UNSA)"
     email: "gchipanaj@unsa.edu.pe"
-version: 0.9.0
+version: 0.10.0
 date-released: 2026-12-02
 url: "https://github.com/leonardobaca7/agentarch"
 repository-code: "https://github.com/leonardobaca7/agentarch"

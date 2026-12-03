@@ -20,3 +20,4 @@ number,key,title,verification_source,edition_note
 19,qweneight,"Qwen3-8B-GGUF,",https://huggingface.co/Qwen/Qwen3-8B-GGUF,"Primary publisher, author repository, or official software/model source"
 20,llamacpp,"llama.cpp,",https://github.com/ggml-org/llama.cpp/releases/tag/b12704,"Primary publisher, author repository, or official software/model source"
 21,taubench,"$\tau$-bench: A benchmark for tool-agent-user interaction in real-world domains,",https://proceedings.iclr.cc/paper_files/paper/2025/hash/1b126cc38b8638e07bef37e7b2bb72bf-Abstract-Conference.html,ICLR 2025 proceedings; public historical traces are a secondary analysis
+22,clusterbootstrap,Bootstrapping clustered data,https://rss.onlinelibrary.wiley.com/doi/10.1111/j.1467-9868.2007.00593.x,Primary methodological source; task-level cluster resampling

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "source": "results\\external_retail\\analysis.json",
+  "sourceSha256": "d6083fa1b773dc3aee2b6de9fbf6c78f8d667a7c87df1bf7401730f7eea97755",
+  "scriptSha256": "6e1736c99482df7f5612f2001bf628ee1f7b399f4fce45163789e25b2427f4fa",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "interpretation": "Observational association with benchmark task reward, separate from conformance accuracy. No causal or independent rule-validity interpretation.",
+  "groups": {
+    "gpt-4o-retail": {
+      "tableRows": [
+        "alert",
+        "no_alert"
+      ],
+      "tableColumns": [
+        "success",
+        "failure"
+      ],
+      "table": [
+        [
+          0,
+          1
+        ],
+        [
+          278,
+          181
+        ]
+      ],
+      "successWithAlert": 0.0,
+      "successWithoutAlert": 0.6056644880174292,
+      "difference": -0.6056644880174292,
+      "oddsRatioSuccess": 0.0,
+      "fisherTwoSided": 0.39565217391304347,
+      "fisherInterpretation": "Exploratory aggregate contrast assuming independent sessions; task-cluster interval handles repeated trials.",
+      "clusterBootstrap": {
+        "method": "Percentile nonparametric bootstrap of task clusters; all trials retained",
+        "tasks": 115,
+        "tasksWithAlert": 1,
+        "repetitions": 20000,
+        "seed": 20261202,
+        "undefinedReplicates": 7426,
+        "definedReplicates": 12574,
+        "difference95": null,
+        "intervalStatus": "not_reported_with_only_one_alert_task"
+      }
+    },
+    "sonnet-35-new-retail": {
+      "tableRows": [
+        "alert",
+        "no_alert"
+      ],
+      "tableColumns": [
+        "success",
+        "failure"
+      ],
+      "table": [
+        [
+          17,
+          16
+        ],
+        [
+          620,
+          267
+        ]
+      ],
+      "successWithAlert": 0.5151515151515151,
+      "successWithoutAlert": 0.6989853438556933,
+      "difference": -0.1838338287041782,
+      "oddsRatioSuccess": 0.45756048387096776,
+      "fisherTwoSided": 0.03332929540651713,
+      "fisherInterpretation": "Exploratory aggregate contrast assuming independent sessions; task-cluster interval handles repeated trials.",
+      "clusterBootstrap": {
+        "method": "Percentile nonparametric bootstrap of task clusters; all trials retained",
+        "tasks": 115,
+        "tasksWithAlert": 9,
+        "repetitions": 20000,
+        "seed": 20261202,
+        "undefinedReplicates": 2,
+        "definedReplicates": 19998,
+        "difference95": [
+          -0.4150643572223105,
+          0.09260082282945042
+        ],
+        "intervalStatus": "percentiles_of_defined_replicates"
+      }
+    }
+  }
+}

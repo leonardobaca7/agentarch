@@ -87,3 +87,11 @@ npm run paper:assets:evidence
 ```
 
 `analyze:evidence` requiere un directorio de salida nuevo para no sustituir evidencia previa. `paper:assets:evidence` genera las tablas de la ampliación y del retiro de metadatos a partir de registros conservados. Los ejecutores históricos seleccionan explícitamente el perfil binario; sus latencias no describen el procesador nuevo.
+
+## Asociación entre alertas y éxito y procedencia de la detección
+
+El análisis reproducible está en `results/alert_success_statistics/analysis.json`. Claude tiene éxito en 17/33 sesiones con alerta (51,5 %) y 620/887 sin alerta (69,9 %). La diferencia es −18,4 puntos porcentuales y Fisher bilateral da p = 0,033 en la tabla agregada. Son sesiones repetidas de 115 tareas; solo nueve tareas tienen alertas. Un bootstrap de tareas completas (20 000 réplicas, semilla 20261202) da un intervalo percentil del 95 % de [−41,5; +9,3] puntos: la asociación es exploratoria. Dos réplicas carecen de sesiones con alerta; los percentiles se calculan sobre las 19 998 definidas. GPT-4o tiene una sola sesión con alerta (Fisher p = 0,396); se omite su intervalo. La recompensa externa mide resultado de tarea, no validez semántica de las alertas.
+
+`results/detection_families/analysis.json` separa configuración (10 sesiones, 10 pares), respaldo mixto de memoria (46 sesiones, 84 pares) y conducta operativa (35 sesiones, 47 pares). Las sesiones se solapan y las etiquetas automáticas comparten las políticas del monitor. La marca `verified` procede del ejecutor.
+
+Reproducción desde la raíz del repositorio: instalar `experiments/statistics_requirements.txt`, ejecutar `python experiments/analyze_alert_success.py --output results/association_reproduction` y `node experiments/analyze_detection_families.js results/detection_reproduction`. Los scripts rechazan sobrescribir resultados. `node experiments/build_detection_assets.js` reconstruye la tabla del manuscrito. No se requiere nueva inferencia.

@@ -2,7 +2,7 @@
 
 Monitor pasivo de condiciones de prompts, memoria y herramientas para sistemas con agentes LLM. Cada alerta identifica sesión, paso y evidencia. El perfil actual distingue infracción comprobada, evidencia insuficiente y ausencia de infracción observada. La ausencia de alertas no implica que una tarea esté completa ni que toda su arquitectura sea conforme.
 
-Artefacto del artículo **Verificación de invariantes operacionales en sistemas multiagente basados en modelos de lenguaje mediante trazas de ejecución**, de Leonardo Baca Calsin y German Arturo Chipana Jeronimo, Universidad Nacional de San Agustín de Arequipa.
+Artefacto del artículo **Verificación de invariantes operacionales en agentes basados en modelos de lenguaje mediante trazas de ejecución**, de Leonardo Baca Calsin y German Arturo Chipana Jeronimo, Universidad Nacional de San Agustín de Arequipa.
 
 `agentarch` es el identificador histórico del repositorio, los paquetes y las trazas. Se conserva por compatibilidad; el manuscrito estudia invariantes operacionales y no presenta el monitor como el benchmark empresarial homónimo.
 

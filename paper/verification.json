@@ -1,10 +1,10 @@
 {
-  "version": "v0.9.0-evidence",
+  "version": "v0.10.0-analysis",
   "date": "2026-12-02",
-  "scope": "Only expanded 8B feedback evaluation and explicit insufficient-evidence handling.",
+  "scope": "Editorial clarity, detection provenance and exploratory task-cluster association analysis.",
   "format": "IEEEtran conference, two columns, standard 10pt",
-  "pages_including_references": 7,
-  "references": 21,
+  "pages_including_references": 8,
+  "references": 22,
   "labels": [
     {
       "label": "tab:operators",
@@ -27,23 +27,28 @@
       "page": 5
     },
     {
-      "label": "tab:outcomes",
+      "label": "tab:families",
       "number": "III",
       "page": 5
     },
     {
-      "label": "tab:external",
+      "label": "tab:outcomes",
       "number": "IV",
-      "page": 6
+      "page": 5
     },
     {
-      "label": "tab:feedback",
+      "label": "tab:external",
       "number": "V",
       "page": 6
     },
     {
-      "label": "tab:evidence",
+      "label": "tab:feedback",
       "number": "VI",
+      "page": 6
+    },
+    {
+      "label": "tab:evidence",
+      "number": "VII",
       "page": 7
     }
   ],
@@ -82,7 +87,7 @@
     "exhaustedRoles": []
   },
   "evidence_replays": 270,
-  "previous_evidence_files": 107,
+  "previous_evidence_files": 128,
   "all_previous_evidence_sha256_unchanged": true,
   "previous_result_sha256": {
     "results\\instrumentation_sensitivity.json": "edc04e793f410917a27bea078683506008f22d54af1131f584271ca4490981f6",
@@ -99,11 +104,32 @@
     "results\\consolidated_analysis\\human_review_packet.json": "9501ade2ad16040cfceba9160ba2be7388f1df2c6f293fb4549f2a73eab55852",
     "results\\consolidated_analysis\\revision_German.csv": "13712c7865472586446da430fb5980d5f579914c2f768f9686154885ca7679e0",
     "results\\consolidated_analysis\\revision_Leonardo.csv": "2f0ca9ef98c95de4bfd96267e687c313c2ef87fbda8ad9e660617c8ec81e61c6",
+    "results\\evidence_completeness\\analysis.json": "2754659e5794b9f45399682a273c24e2d024a4ce5e8f0f5e400df73ad214ee33",
     "results\\external_retail\\analysis.json": "d6083fa1b773dc3aee2b6de9fbf6c78f8d667a7c87df1bf7401730f7eea97755",
     "results\\external_retail\\dependencies.json": "9eecaa437c93fb336f8f63b5d9b0c5160dd93f637b8b4467c39dd8772a018e6b",
     "results\\external_retail\\provenance.json": "42c4adfe3221d59b8f33dff3f55071de4cc0b7e824a8a586e8a6392843430cab",
     "results\\external_retail\\records.jsonl": "dc2c1161e49c30bac90061a6172bc688dca83971bb981aaad3843983b101f76e",
     "results\\external_retail\\version_diagnostic.json": "407e8cbdac7f0d52aa24b777ee98909d7da97a3eb745104135b312d9ab85f440",
+    "results\\feedback_development\\audit.jsonl": "29fc0946d2e7c5d56ff0e87830f4de86b02de7d28432c2993ecc511b543df897",
+    "results\\feedback_development\\metadata.json": "74f8514c7b4ca7d45eae79dba9ffa5d0f90fb68ea3df0be4559202f2470fb5dd",
+    "results\\feedback_development\\records.jsonl": "60c4680d29a1720100711eba4100bbc648377dd92511d24ef3479cf18c9bb8bd",
+    "results\\feedback_development\\requests.jsonl": "1e48da6e97d7a40e96c427e9cd30c1689e4f92645737ddf829a60f0440002998",
+    "results\\feedback_development\\spans.jsonl": "e62372786cd63d27ecd58bfd0da64236a9d59ba390cd376b65b9f7258114f71f",
+    "results\\feedback_development\\summary.json": "54afbc286baa6d40a0cee3d997b4f27603fd18f344ab415c07b84c6e7230ee17",
+    "results\\feedback_development_role_scoped\\metadata.json": "2252bbaf77cf8ea563ab41987dbf729d0652c5f2cfcb696b8233545e7a963d8a",
+    "results\\feedback_development_role_scoped\\records.jsonl": "b7b028684405c2a76322e908724b7ed943fcc57e7032c817f3a86f9f30136b07",
+    "results\\feedback_development_role_scoped\\requests.jsonl": "f34e3eecd0e551dae2b3ab48e9726d7e719687c0f68b1de54af36643bfccd224",
+    "results\\feedback_development_role_scoped\\spans.jsonl": "9046e1cf53ddb794d2aa067a1b7ce5e47e0640de59058ee53178409b949892db",
+    "results\\feedback_development_role_scoped\\summary.json": "2787ac853da7545c38383ecd3eebb19ea2d01d0127f6423e4f9ff4d69377b297",
+    "results\\feedback_evaluation\\analysis.json": "1f1e6d2ecfbb5dc5147b4f79eee09a134a774e1e4f6a3bf935fbb504316975be",
+    "results\\feedback_evaluation\\assessments.jsonl": "09b3478388736fc27566dd1c1ec3b9358b4e464ec6cb163ddf42c59e2249fb98",
+    "results\\feedback_evaluation\\audit.jsonl": "cf10f76f2b581d113ed5bfcf88f25104349ea2ce0ee971d39aab4dbde2058d23",
+    "results\\feedback_evaluation\\metadata.json": "e8bb5911ed7b0c5b9a8b63546403388b5be435673d838225a638ddb5bcfbf86b",
+    "results\\feedback_evaluation\\model_integrity.json": "2b75c51cfb5158dddb35497d18f7b772f0f19660416e0d7697c0fa21c7d2d0f6",
+    "results\\feedback_evaluation\\records.jsonl": "fa45a1a7e2eb0206a6f97d85ad596623605f44720060bf9f2bf05a5e0df55b03",
+    "results\\feedback_evaluation\\requests.jsonl": "e60a22aa96fce33e0c0f0e2fe77b16a8f68caa6c94b4cf25a68da2dafcda0bed",
+    "results\\feedback_evaluation\\spans.jsonl": "d86a896fb147351d3b24b44483b303c1da5f8d7b2fcb23926c6a55a17dd356fb",
+    "results\\feedback_evaluation\\summary.json": "52fdd7d19ee8dcdcffe1b24019f263eceec09bd9e1245e59fd12092e804d67e4",
     "results\\final_audit\\document_checks.json": "06b67970125e357165e04496bca09d8df45d189c66da1e6bc1d62f68f718c1dc",
     "results\\final_audit\\github_license.json": "0ea5e85d716f66ffd8908fa12b09ab5070d6c8f92a8f7601f1e7379011aa66ce",
     "results\\final_audit\\query_interfaces.json": "256c7289efa6f8f593caa6f5ec2556011152a02ce0e2815384ee2a24fb7948f5",
@@ -194,30 +220,20 @@
     "results\\prospective_queries\\tables\\tabla_vi_multiagente.tex": "39c70422ef15b0ecf4f77e6c121dadf7fd904b8b824fbc19c9184b8479c482dc"
   },
   "new_result_sha256": {
-    "results\\evidence_completeness\\analysis.json": "2754659e5794b9f45399682a273c24e2d024a4ce5e8f0f5e400df73ad214ee33",
-    "results\\feedback_development\\audit.jsonl": "29fc0946d2e7c5d56ff0e87830f4de86b02de7d28432c2993ecc511b543df897",
-    "results\\feedback_development\\metadata.json": "74f8514c7b4ca7d45eae79dba9ffa5d0f90fb68ea3df0be4559202f2470fb5dd",
-    "results\\feedback_development\\records.jsonl": "60c4680d29a1720100711eba4100bbc648377dd92511d24ef3479cf18c9bb8bd",
-    "results\\feedback_development\\requests.jsonl": "1e48da6e97d7a40e96c427e9cd30c1689e4f92645737ddf829a60f0440002998",
-    "results\\feedback_development\\spans.jsonl": "e62372786cd63d27ecd58bfd0da64236a9d59ba390cd376b65b9f7258114f71f",
-    "results\\feedback_development\\summary.json": "54afbc286baa6d40a0cee3d997b4f27603fd18f344ab415c07b84c6e7230ee17",
-    "results\\feedback_development_role_scoped\\metadata.json": "2252bbaf77cf8ea563ab41987dbf729d0652c5f2cfcb696b8233545e7a963d8a",
-    "results\\feedback_development_role_scoped\\records.jsonl": "b7b028684405c2a76322e908724b7ed943fcc57e7032c817f3a86f9f30136b07",
-    "results\\feedback_development_role_scoped\\requests.jsonl": "f34e3eecd0e551dae2b3ab48e9726d7e719687c0f68b1de54af36643bfccd224",
-    "results\\feedback_development_role_scoped\\spans.jsonl": "9046e1cf53ddb794d2aa067a1b7ce5e47e0640de59058ee53178409b949892db",
-    "results\\feedback_development_role_scoped\\summary.json": "2787ac853da7545c38383ecd3eebb19ea2d01d0127f6423e4f9ff4d69377b297",
-    "results\\feedback_evaluation\\analysis.json": "1f1e6d2ecfbb5dc5147b4f79eee09a134a774e1e4f6a3bf935fbb504316975be",
-    "results\\feedback_evaluation\\assessments.jsonl": "09b3478388736fc27566dd1c1ec3b9358b4e464ec6cb163ddf42c59e2249fb98",
-    "results\\feedback_evaluation\\audit.jsonl": "cf10f76f2b581d113ed5bfcf88f25104349ea2ce0ee971d39aab4dbde2058d23",
-    "results\\feedback_evaluation\\metadata.json": "e8bb5911ed7b0c5b9a8b63546403388b5be435673d838225a638ddb5bcfbf86b",
-    "results\\feedback_evaluation\\model_integrity.json": "2b75c51cfb5158dddb35497d18f7b772f0f19660416e0d7697c0fa21c7d2d0f6",
-    "results\\feedback_evaluation\\records.jsonl": "fa45a1a7e2eb0206a6f97d85ad596623605f44720060bf9f2bf05a5e0df55b03",
-    "results\\feedback_evaluation\\requests.jsonl": "e60a22aa96fce33e0c0f0e2fe77b16a8f68caa6c94b4cf25a68da2dafcda0bed",
-    "results\\feedback_evaluation\\spans.jsonl": "d86a896fb147351d3b24b44483b303c1da5f8d7b2fcb23926c6a55a17dd356fb",
-    "results\\feedback_evaluation\\summary.json": "52fdd7d19ee8dcdcffe1b24019f263eceec09bd9e1245e59fd12092e804d67e4"
+    "results\\alert_success_statistics\\analysis.json": "52e02b7b32fdffe47cf3a281a2c9c77b097c91959e974d86de22da8061c638aa",
+    "results\\detection_families\\analysis.json": "a174ef709add5d0609f72b0c2ef416cffbec75c59e14c68efcfc5066f51581a8"
   },
-  "manuscript_pdf_sha256": "d554752f7bde1018d00367bc05df475f8cf639692e58072264d4ce0d9366e320",
-  "manuscript_source_sha256": "a931c7bc91bcc9fb3fdaa7a9be9ee9efa85a0f284d3bd36153f25c78f9f651ad",
-  "standalone_source_sha256": "0e661ddee1da43135893f308153468fd0b61bc59c7942e579e3d3b63051f1f10",
-  "visual_review": "Final pages rendered and inspected; table/figure labels and references checked."
+  "manuscript_pdf_sha256": "19935e0e42184016634065aca9cfe4b6e1fef5010ca7db34f6870badf3ebd495",
+  "manuscript_source_sha256": "1be2d1544e08910fac621a45dfcc5a9a6ab96f1346cb193fd2f1bacbee305c93",
+  "standalone_source_sha256": "024e926538997cad73ccba6ec71e76dfb6389a78bc2ec51e7a0ba5d4a4b3f983",
+  "visual_review": "Final pages rendered and inspected; table/figure labels and references checked.",
+  "association_analysis": "Exploratory Fisher plus task-cluster percentile interval, 20000 replications; Claude 19998 defined, 2 empty-alert replications, 9 alert-bearing tasks.",
+  "statistics_checks": "Exact Fisher known example, balanced table, row/column symmetry and one-cluster sparse interval handling passed.",
+  "detection_families": {
+    "configuration_sessions": 10,
+    "mixed_support_sessions": 46,
+    "behavior_sessions": 35,
+    "total_operator_step_pairs": 141,
+    "reference": "Automatic labels with shared policies; overlapping session counts."
+  }
 }
