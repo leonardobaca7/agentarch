@@ -1,9 +1,9 @@
 {
-  "version": "v0.10.0-analysis",
+  "version": "v0.10.1-sevenpages",
   "date": "2026-12-02",
-  "scope": "Editorial clarity, detection provenance and exploratory task-cluster association analysis.",
+  "scope": "Editorial shortening to seven IEEE pages including all 22 references; experimental evidence unchanged.",
   "format": "IEEEtran conference, two columns, standard 10pt",
-  "pages_including_references": 8,
+  "pages_including_references": 7,
   "references": 22,
   "labels": [
     {
@@ -14,12 +14,12 @@
     {
       "label": "fig:architecture",
       "number": "1",
-      "page": 4
+      "page": 3
     },
     {
       "label": "fig:feedback",
       "number": "2",
-      "page": 4
+      "page": 3
     },
     {
       "label": "tab:consistency",
@@ -39,7 +39,7 @@
     {
       "label": "tab:external",
       "number": "V",
-      "page": 6
+      "page": 5
     },
     {
       "label": "tab:feedback",
@@ -49,14 +49,14 @@
     {
       "label": "tab:evidence",
       "number": "VII",
-      "page": 7
+      "page": 6
     }
   ],
   "first_citation_order_matches_bibliography": true,
   "first_mentions_precede_tables_and_figures": true,
   "undefined_references": false,
   "overfull_boxes": false,
-  "unit_checks": "npm run test:unit passed, including 50-scenario known-evidence compatibility and SDK uncertainty assessment.",
+  "unit_checks": "Implementation unchanged; prior v0.10.0 implementation and statistics tests retained.",
   "new_8b_evaluation": {
     "sessions": 12,
     "completed": 10,
@@ -223,17 +223,8 @@
     "results\\alert_success_statistics\\analysis.json": "52e02b7b32fdffe47cf3a281a2c9c77b097c91959e974d86de22da8061c638aa",
     "results\\detection_families\\analysis.json": "a174ef709add5d0609f72b0c2ef416cffbec75c59e14c68efcfc5066f51581a8"
   },
-  "manuscript_pdf_sha256": "19935e0e42184016634065aca9cfe4b6e1fef5010ca7db34f6870badf3ebd495",
-  "manuscript_source_sha256": "1be2d1544e08910fac621a45dfcc5a9a6ab96f1346cb193fd2f1bacbee305c93",
-  "standalone_source_sha256": "024e926538997cad73ccba6ec71e76dfb6389a78bc2ec51e7a0ba5d4a4b3f983",
-  "visual_review": "Final pages rendered and inspected; table/figure labels and references checked.",
-  "association_analysis": "Exploratory Fisher plus task-cluster percentile interval, 20000 replications; Claude 19998 defined, 2 empty-alert replications, 9 alert-bearing tasks.",
-  "statistics_checks": "Exact Fisher known example, balanced table, row/column symmetry and one-cluster sparse interval handling passed.",
-  "detection_families": {
-    "configuration_sessions": 10,
-    "mixed_support_sessions": 46,
-    "behavior_sessions": 35,
-    "total_operator_step_pairs": 141,
-    "reference": "Automatic labels with shared policies; overlapping session counts."
-  }
+  "manuscript_pdf_sha256": "9434d4e7663829966cb58520e1afcb096ebcb6f4749abc64999c2d2a58387ce7",
+  "manuscript_source_sha256": "48bfcc0fc629ffb0dd4c2aaa22c776943dae36bc9e382bdfa4931d97c926f890",
+  "standalone_source_sha256": "42f7b387c97cfc7bf19586a7ba5cbcb5fb0c59362e542f888dca6eed3eadf285",
+  "visual_review": "Final pages rendered and inspected; table/figure labels and references checked."
 }
